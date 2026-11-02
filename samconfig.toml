@@ -1,0 +1,13 @@
+version = 0.1
+
+[default]
+[default.global]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "clouddrop"
+region = "ap-south-1"
+capabilities = "CAPABILITY_IAM CAPABILITY_NAMED_IAM"
+resolve_s3 = true
+confirm_changeset = false
+fail_on_empty_changeset = false
+parameter_overrides = "Stage=prod MaxFileSize=2097152 AllowedTypes=application/pdf,image/png,image/jpeg,image/webp,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"

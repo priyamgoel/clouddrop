@@ -1,0 +1,571 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: CloudDrop - serverless document sharing platform
+
+Parameters:
+  Stage:
+    Type: String
+    Default: prod
+    AllowedValues:
+      - prod
+      - dev
+  MaxFileSize:
+    Type: Number
+    Default: 2097152
+  AllowedTypes:
+    Type: String
+    Default: >-
+      application/pdf,image/png,image/jpeg,image/webp,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures:
+      - arm64
+    MemorySize: 256
+    Timeout: 10
+    Tracing: Disabled
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref FilesTable
+        FILE_BUCKET: !Ref FileBucket
+        MAX_FILE_SIZE: !Ref MaxFileSize
+        ALLOWED_TYPES: !Ref AllowedTypes
+        MAX_USER_STORAGE: '104857600'
+        MAX_ACTIVE_SHARES: '5'
+        MAX_DOWNLOADS_PER_SHARE: '50'
+        UPLOAD_URL_TTL: '300'
+        DOWNLOAD_URL_TTL: '60'
+
+Resources:
+  FilesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-table'
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: GSI1PK
+          AttributeType: S
+        - AttributeName: GSI1SK
+          AttributeType: S
+        - AttributeName: GSI2PK
+          AttributeType: S
+        - AttributeName: GSI2SK
+          AttributeType: S
+        - AttributeName: GSI3PK
+          AttributeType: S
+        - AttributeName: GSI3SK
+          AttributeType: S
+        - AttributeName: GSI4PK
+          AttributeType: S
+        - AttributeName: GSI4SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: OwnerIndex
+          KeySchema:
+            - AttributeName: GSI1PK
+              KeyType: HASH
+            - AttributeName: GSI1SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+          ProvisionedThroughput:
+            ReadCapacityUnits: 5
+            WriteCapacityUnits: 5
+        - IndexName: TokenIndex
+          KeySchema:
+            - AttributeName: GSI2PK
+              KeyType: HASH
+            - AttributeName: GSI2SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+          ProvisionedThroughput:
+            ReadCapacityUnits: 5
+            WriteCapacityUnits: 5
+        - IndexName: FileSharesIndex
+          KeySchema:
+            - AttributeName: GSI3PK
+              KeyType: HASH
+            - AttributeName: GSI3SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+          ProvisionedThroughput:
+            ReadCapacityUnits: 5
+            WriteCapacityUnits: 5
+        - IndexName: OwnerSharesIndex
+          KeySchema:
+            - AttributeName: GSI4PK
+              KeyType: HASH
+            - AttributeName: GSI4SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+          ProvisionedThroughput:
+            ReadCapacityUnits: 5
+            WriteCapacityUnits: 5
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: false
+      DeletionProtectionEnabled: false
+
+  FileBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'clouddrop-files-${AWS::AccountId}-${AWS::Region}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders:
+              - '*'
+            AllowedMethods:
+              - GET
+              - PUT
+              - POST
+              - HEAD
+            AllowedOrigins:
+              - !Sub 'https://${FrontendDistribution.DomainName}'
+              - 'http://localhost:5173'
+              - 'http://127.0.0.1:5173'
+              - 'http://localhost:5174'
+              - 'http://localhost:4173'
+            ExposedHeaders:
+              - ETag
+            MaxAge: 3000
+      LifecycleConfiguration:
+        Rules:
+          - Id: AbortIncompleteMultipartUploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  FileBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FileBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt FileBucket.Arn
+              - !Sub '${FileBucket.Arn}/*'
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'clouddrop-frontend-${AWS::AccountId}-${AWS::Region}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+
+  FrontendOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-frontend-oac'
+        Description: Origin Access Control for the CloudDrop frontend bucket
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  FrontendDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: CloudDrop frontend
+        Enabled: true
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_200
+        Origins:
+          - Id: FrontendOrigin
+            DomainName: !GetAtt FrontendBucket.RegionalDomainName
+            OriginAccessControlId: !Ref FrontendOAC
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: FrontendOrigin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+        CacheBehaviors:
+          - PathPattern: /assets/*
+            TargetOriginId: FrontendOrigin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods:
+              - GET
+              - HEAD
+              - OPTIONS
+            CachedMethods:
+              - GET
+              - HEAD
+            Compress: true
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${FrontendBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${FrontendDistribution}'
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt FrontendBucket.Arn
+              - !Sub '${FrontendBucket.Arn}/*'
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub '${AWS::StackName}-users'
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      MfaConfiguration: 'OFF'
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      EmailConfiguration:
+        EmailSendingAccount: COGNITO_DEFAULT
+      UserPoolTags:
+        Project: CloudDrop
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub '${AWS::StackName}-spa'
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AccessTokenValidity: 1
+      IdTokenValidity: 1
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        AccessToken: hours
+        IdToken: hours
+        RefreshToken: days
+      SupportedIdentityProviders:
+        - COGNITO
+      AllowedOAuthFlowsUserPoolClient: false
+
+  CloudDropApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: !Ref Stage
+      CorsConfiguration:
+        AllowOrigins:
+          - !Sub 'https://${FrontendDistribution.DomainName}'
+          - 'http://localhost:5173'
+          - 'http://127.0.0.1:5173'
+          - 'http://localhost:5174'
+          - 'http://localhost:4173'
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+        AllowMethods:
+          - GET
+          - POST
+          - DELETE
+          - OPTIONS
+        MaxAge: 600
+        AllowCredentials: false
+      Auth:
+        Authorizers:
+          CognitoAuthorizer:
+            IdentitySource: '$request.header.Authorization'
+            JwtConfiguration:
+              issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}'
+              audience:
+                - !Ref UserPoolClient
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  FilesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-files'
+      Description: Create uploads, complete uploads, list/download/delete files
+      CodeUri: backend/dist/
+      Handler: files.handler
+      Environment:
+        Variables:
+          DOWNLOAD_URL_TTL: '300'
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:GetItem
+                - dynamodb:UpdateItem
+                - dynamodb:DeleteItem
+                - dynamodb:Query
+                - dynamodb:BatchWriteItem
+              Resource:
+                - !GetAtt FilesTable.Arn
+                - !Sub '${FilesTable.Arn}/index/*'
+            - Effect: Allow
+              Action:
+                - s3:PutObject
+                - s3:GetObject
+                - s3:DeleteObject
+              Resource: !Sub '${FileBucket.Arn}/uploads/*'
+      Events:
+        CreateFile:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /files
+            Method: POST
+            Auth:
+              Authorizer: CognitoAuthorizer
+        CompleteFile:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /files/{fileId}/complete
+            Method: POST
+            Auth:
+              Authorizer: CognitoAuthorizer
+        ListFiles:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /files
+            Method: GET
+            Auth:
+              Authorizer: CognitoAuthorizer
+        DownloadFile:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /files/{fileId}/download
+            Method: GET
+            Auth:
+              Authorizer: CognitoAuthorizer
+        DeleteFile:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /files/{fileId}
+            Method: DELETE
+            Auth:
+              Authorizer: CognitoAuthorizer
+
+  SharesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-shares'
+      Description: Create, list, and revoke share links
+      CodeUri: backend/dist/
+      Handler: shares.handler
+      Environment:
+        Variables:
+          FRONTEND_URL: !Sub 'https://${FrontendDistribution.DomainName}'
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:GetItem
+                - dynamodb:UpdateItem
+                - dynamodb:Query
+              Resource:
+                - !GetAtt FilesTable.Arn
+                - !Sub '${FilesTable.Arn}/index/*'
+      Events:
+        CreateShare:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /files/{fileId}/shares
+            Method: POST
+            Auth:
+              Authorizer: CognitoAuthorizer
+        ListShares:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /files/{fileId}/shares
+            Method: GET
+            Auth:
+              Authorizer: CognitoAuthorizer
+        RevokeShare:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /shares/{shareId}
+            Method: DELETE
+            Auth:
+              Authorizer: CognitoAuthorizer
+
+  PublicDownloadFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-public-download'
+      Description: Public share metadata, preview, and short-lived S3 downloads
+      CodeUri: backend/dist/
+      Handler: public-download.handler
+      Environment:
+        Variables:
+          DOWNLOAD_URL_TTL: '60'
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:Query
+                - dynamodb:UpdateItem
+              Resource:
+                - !GetAtt FilesTable.Arn
+                - !Sub '${FilesTable.Arn}/index/*'
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+              Resource: !Sub '${FileBucket.Arn}/uploads/*'
+      Events:
+        PublicDownload:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /s/{token}
+            Method: GET
+        ShareInfo:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /public/shares/{token}
+            Method: GET
+        ShareDownload:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref CloudDropApi
+            Path: /public/shares/{token}/download
+            Method: GET
+
+Outputs:
+  ApiUrl:
+    Description: Base URL for the CloudDrop API
+    Value: !Sub 'https://${CloudDropApi}.execute-api.${AWS::Region}.amazonaws.com/${Stage}'
+  UserPoolId:
+    Description: Cognito user pool ID
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Description: Cognito SPA client ID
+    Value: !Ref UserPoolClient
+  FileBucketName:
+    Description: Private bucket for uploaded files
+    Value: !Ref FileBucket
+  FrontendBucketName:
+    Description: Bucket for the built frontend
+    Value: !Ref FrontendBucket
+  DistributionId:
+    Description: CloudFront distribution ID
+    Value: !Ref FrontendDistribution
+  FrontendUrl:
+    Description: Public frontend URL
+    Value: !Sub 'https://${FrontendDistribution.DomainName}'
+  TableName:
+    Description: DynamoDB table name
+    Value: !Ref FilesTable
+  Region:
+    Description: Deployment region
+    Value: !Ref AWS::Region
