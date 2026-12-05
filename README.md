@@ -21,6 +21,12 @@ Demo credentials are supplied through environment variables and are never commit
 
 The frontend is live and the upload, share page, preview, anonymous download, revoke, expiry, and user-isolation flows have been tested against the deployed stack.
 
+> **Status update (2026-12-06): this deployment has been sunsetted** — the stack,
+> buckets, distribution, users, and deployer access key were deleted to stop all
+> billing/usage after evaluation. The table above is the historical record.
+> To relaunch (e.g. for a portfolio showcase), follow
+> [`SUNSET_AND_RESTART.md`](SUNSET_AND_RESTART.md) — then update this table.
+
 ## Preview
 
 ![CloudDrop landing page](docs/screenshots/landing.png)
