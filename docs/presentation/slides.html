@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudDrop — UCS531 Lab Project</title>
+<style>
+  :root{
+    --ink:#14152a; --body:#3c3e52; --muted:#6c6e82; --faint:#9a9bb0;
+    --accent:#6d5efc; --deep:#4c3fd6; --soft:#efedff; --line:#e7e2f4;
+    --mint:#1d9a7d; --mint-soft:#e5f8f1; --amber:#c98a1b; --amber-soft:#fdf3df;
+    --rose:#d95c72; --rose-soft:#fdebee; --sky:#3f8fe8; --sky-soft:#e8f3ff;
+    --paper:#f8f6fc;
+    --fit:1;
+    --sans:"Segoe UI","Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#0d0e1a}
+  body{
+    font-family:var(--sans); color:var(--ink); background:#0d0e1a;
+    display:flex; flex-direction:column; align-items:center; gap:38px;
+    padding:38px 0 90px;
+  }
+  .stage{width:calc(1600px * var(--fit)); height:calc(900px * var(--fit)); flex:0 0 auto}
+  .slide{
+    width:1600px; height:900px; transform:scale(var(--fit)); transform-origin:top left;
+    position:relative; overflow:hidden; background:var(--paper); padding:54px 64px 0;
+    border-radius:24px; box-shadow:0 30px 90px rgba(0,0,0,.35);
+  }
+  .slide.dark{background:#101127; color:#f4f2ff}
+  .slide.dark .muted{color:#a7a5c0}
+
+  /* ---------- type ---------- */
+  h1,h2,h3,h4{font-weight:700; letter-spacing:-.045em; line-height:1.02}
+  .eyebrow{
+    display:flex; align-items:center; gap:10px; font-size:12px; font-weight:700;
+    letter-spacing:3.2px; text-transform:uppercase; color:var(--accent);
+  }
+  .eyebrow::before{content:""; width:26px; height:2px; background:currentColor; border-radius:2px; display:block}
+  h1{font-size:82px}
+  h2{font-size:58px}
+  h3{font-size:23px; letter-spacing:-.02em}
+  .lede{font-size:20px; line-height:1.55; color:var(--muted)}
+  .accent{color:var(--accent)}
+  .serif{font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.03em}
+  .grad-text{
+    background:linear-gradient(100deg,#6d5efc 0%,#8f6cf0 55%,#c77ac0 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .muted{color:var(--muted)}
+  .tiny{font-size:11px; letter-spacing:.6px}
+  .icon{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- chrome ---------- */
+  .chrome{display:flex;align-items:center;justify-content:space-between;height:44px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .mark{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#8b7cff,#6d5efc 55%,#4e3fe0);color:#fff;
+    font-size:13px;font-weight:800;letter-spacing:-.5px;box-shadow:0 6px 16px rgba(109,94,252,.35)
+  }
+  .word{font-size:19px;font-weight:700;letter-spacing:-.4px}
+  .nav-meta{display:flex;align-items:center;gap:14px;font-size:10.5px;letter-spacing:2.1px;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .nav-meta .sep{width:4px;height:4px;border-radius:50%;background:#c8c4d8}
+  .slide.dark .nav-meta{color:#85829f}
+  .slide.dark .nav-meta .sep{background:#45425f}
+  .foot{
+    position:absolute;left:64px;right:64px;bottom:26px;display:flex;align-items:center;justify-content:space-between;
+    border-top:1px solid rgba(20,21,42,.08);padding-top:12px;font-size:10.5px;letter-spacing:.7px;color:var(--faint)
+  }
+  .slide.dark .foot{border-color:rgba(255,255,255,.09);color:#7b7896}
+  .page{font-variant-numeric:tabular-nums}
+
+  /* ---------- slide 1 ---------- */
+  .s1{background:linear-gradient(135deg,#fcfbff 0%,#f4f1ff 48%,#fdf7f3 100%)}
+  .orb{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
+  .s1 .o1{width:520px;height:520px;right:-160px;top:-180px;background:radial-gradient(circle,rgba(139,124,255,.30),rgba(139,124,255,0) 68%)}
+  .s1 .o2{width:460px;height:460px;left:-180px;bottom:-220px;background:radial-gradient(circle,rgba(255,190,160,.28),rgba(255,190,160,0) 70%)}
+  .title-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:28px;align-items:center;margin-top:40px}
+  .title-copy .eyebrow{margin-bottom:20px}
+  .title-copy h1{font-size:88px;line-height:.93;letter-spacing:-5px}
+  .title-copy .lede{margin-top:24px;max-width:630px;font-size:20px}
+  .meta-row{display:flex;gap:46px;margin-top:38px;padding-top:22px;border-top:1px solid rgba(20,21,42,.10)}
+  .meta span{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:6px}
+  .meta strong{font-size:15px;font-weight:650;color:var(--ink);letter-spacing:-.1px}
+  .meta em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px}
+
+  .art{position:relative;height:560px}
+  .back-card{
+    position:absolute;left:62px;top:44px;width:430px;height:360px;border-radius:30px;
+    background:linear-gradient(145deg,#e9e4ff,#d4ccff);transform:rotate(5deg);
+    box-shadow:0 30px 70px rgba(69,52,160,.12)
+  }
+  .link-card{
+    position:absolute;left:32px;top:24px;width:434px;background:#fff;border-radius:26px;
+    padding:28px;box-shadow:0 34px 80px rgba(45,34,110,.18);transform:rotate(-3deg);
+    border:1px solid rgba(255,255,255,.8)
+  }
+  .lc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .lc-label{font-size:10px;letter-spacing:2.2px;font-weight:700;color:var(--faint);text-transform:uppercase}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:#158469;background:var(--mint-soft);padding:6px 10px;border-radius:20px}
+  .live i{width:6px;height:6px;border-radius:50%;background:#1d9a7d;display:block;box-shadow:0 0 0 4px rgba(29,154,125,.12)}
+  .file-line{display:flex;align-items:center;gap:14px}
+  .pdf-icon{width:46px;height:56px;border-radius:8px;background:#fff0f0;border:1px solid #ffdada;display:grid;place-items:center;color:#d94b5f;font-size:10px;font-weight:800;letter-spacing:.5px}
+  .file-name{font-size:18px;font-weight:650;letter-spacing:-.3px}
+  .file-sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .link-box{
+    margin-top:22px;background:#f7f5ff;border:1px solid #e9e4fb;border-radius:14px;padding:13px 14px;
+    display:flex;align-items:center;gap:10px;font-size:12px;color:#4d4963;
+  }
+  .link-box .url{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-family:Consolas,monospace;font-size:11.5px}
+  .link-box .copy{color:var(--accent);display:grid;place-items:center}
+  .lc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-size:11.5px;color:var(--muted)}
+  .countdown{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+  .float{position:absolute;background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(45,34,110,.16);padding:14px 17px;display:flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.7)}
+  .float .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+  .float b{display:block;font-size:12.5px;letter-spacing:-.1px}
+  .float small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+  .f-revoked{right:-6px;bottom:28px;transform:rotate(2deg)}
+  .f-revoked .ic{background:var(--mint-soft);color:var(--mint)}
+  .f-expiry{right:14px;top:-8px;transform:rotate(3deg)}
+  .f-expiry .ic{background:var(--amber-soft);color:var(--amber)}
+  .f-expiry b{font-variant-numeric:tabular-nums}
+
+  .team{display:flex;gap:10px}
+  .person{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.72);border:1px solid rgba(20,21,42,.08);border-radius:30px;padding:5px 12px 5px 5px}
+  .avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#4c3fd6;background:#e9e4ff}
+  .person:nth-child(2) .avatar{color:#a06d14;background:#fdf3df}
+  .person:nth-child(3) .avatar{color:#137a62;background:#e5f8f1}
+  .person b{display:block;font-size:11px;font-weight:650;letter-spacing:-.1px}
+  .person small{display:block;font-size:9px;color:var(--faint);letter-spacing:.3px}
+
+  /* ---------- slide 2 ---------- */
+  .s2 .head-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:34px}
+  .s2 h2{font-size:60px;max-width:900px}
+  .s2 .head-note{width:300px;font-size:13px;line-height:1.6;color:var(--muted);padding-bottom:6px}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .problem-card{position:relative;height:326px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;overflow:hidden;box-shadow:0 18px 45px rgba(40,30,95,.055)}
+  .problem-card .ghost{position:absolute;right:18px;top:-8px;font-size:118px;font-weight:800;letter-spacing:-8px;color:#f3f0fb;line-height:1}
+  .icon-badge{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--tone);margin-bottom:30px;position:relative}
+  .problem-card h3{font-size:22px;margin-bottom:10px;position:relative}
+  .problem-card p{font-size:13.5px;line-height:1.62;color:var(--muted);position:relative;max-width:320px}
+  .problem-card .rule{position:absolute;left:28px;bottom:26px;width:44px;height:3px;border-radius:2px;background:var(--tone);opacity:.7}
+  .band{margin-top:30px;height:92px;border-radius:18px;background:#191a33;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px;box-shadow:0 20px 40px rgba(19,18,45,.18)}
+  .band .band-text{font-size:21px;font-weight:650;letter-spacing:-.4px}
+  .band .band-text span{color:#a99fff}
+  .band .arrow{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
+
+  /* ---------- slide 3 ---------- */
+  .s3 .split{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;margin-top:26px}
+  .s3 h2{font-size:62px;margin-top:16px}
+  .s3 .lede{margin-top:18px;max-width:600px;font-size:17px}
+  .feats{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+  .feat{display:flex;gap:14px;align-items:flex-start}
+  .feat .fi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--accent);flex:0 0 auto}
+  .feat b{display:block;font-size:14.5px;font-weight:650;letter-spacing:-.1px}
+  .feat span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+  .mock{width:640px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 34px 80px rgba(44,32,110,.14);padding:22px;transform:rotate(.6deg)}
+  .mock-top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 16px;border-bottom:1px solid #f0edf8}
+  .mock-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+  .mock-brand .mm{width:24px;height:24px;border-radius:7px;background:linear-gradient(145deg,#8b7cff,#5b4ce8);color:#fff;display:grid;place-items:center;font-size:8px;font-weight:800}
+  .mock-user{font-size:10px;color:var(--faint);background:#f7f5fc;padding:5px 9px;border-radius:12px}
+  .file-card{display:flex;align-items:center;gap:13px;padding:18px 4px 16px}
+  .file-card .pdf-icon{width:40px;height:48px}
+  .file-card .nm{font-size:15.5px;font-weight:650;letter-spacing:-.2px}
+  .file-card .sub{font-size:10.5px;color:var(--muted);margin-top:3px}
+  .file-card .ready{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:1.2px;color:#137a62;background:var(--mint-soft);padding:5px 9px;border-radius:10px}
+  .share-panel{background:#f8f6ff;border:1px solid #eae5fb;border-radius:18px;padding:18px}
+  .sp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+  .sp-head b{font-size:13.5px}
+  .sp-head span{font-size:9.5px;color:var(--faint)}
+  .pills{display:flex;gap:7px}
+  .pill{font-size:10px;padding:7px 11px;border-radius:9px;border:1px solid #e4dff6;background:#fff;color:var(--muted);font-weight:600}
+  .pill.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 14px rgba(109,94,252,.28)}
+  .create-btn{margin-top:13px;height:40px;border-radius:11px;background:#17182b;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:600}
+  .result{display:flex;align-items:center;gap:10px;margin-top:12px;background:#15162b;color:#fff;border-radius:12px;padding:11px 13px}
+  .result .url{flex:1;font-family:Consolas,monospace;font-size:10.5px;color:#cfcaff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .result .stat{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#8ff0d0}
+  .result .stat i{width:5px;height:5px;border-radius:50%;background:#3cc6a2;display:block}
+
+  /* ---------- slide 4 (dark architecture) ---------- */
+  .s4{background:#0f1024}
+  .s4 .o1{width:700px;height:700px;left:-260px;top:-340px;background:radial-gradient(circle,rgba(109,94,252,.25),rgba(109,94,252,0) 68%)}
+  .s4 .o2{width:620px;height:620px;right:-240px;bottom:-360px;background:radial-gradient(circle,rgba(29,154,125,.16),rgba(29,154,125,0) 70%)}
+  .s4 .head-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:16px;position:relative;z-index:2}
+  .s4 h2{font-size:50px;line-height:1.05;max-width:800px}
+  .s4 .eyebrow{color:#9c8fff}
+  .s4 .lede{font-size:15px;color:#a7a5c0;margin-top:8px}
+  .kpis{display:flex;gap:9px}
+  .kpi{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:12px;padding:10px 13px;text-align:center}
+  .kpi b{display:block;font-size:17px;letter-spacing:-.4px;color:#fff}
+  .kpi span{display:block;font-size:8px;letter-spacing:1.4px;text-transform:uppercase;color:#85829f;margin-top:2px}
+  .diagram{position:relative;height:620px;margin-top:0;z-index:2}
+  .diagram svg.wires{position:absolute;inset:0;width:1472px;height:620px;overflow:visible}
+  .node{position:absolute;background:#171932;border:1px solid rgba(255,255,255,.09);border-radius:15px;padding:16px 17px;box-shadow:0 16px 36px rgba(0,0,0,.28)}
+  .node::before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--nc,#8b7cff);opacity:.95}
+  .node .cat{font-size:8.5px;letter-spacing:2px;font-weight:700;color:var(--nc,#9c8fff);text-transform:uppercase;margin-bottom:7px}
+  .node .ttl{font-size:21px;font-weight:700;letter-spacing:-.5px;color:#fff;line-height:1.1}
+  .node .sub{font-size:12.5px;color:#a7a5c0;margin-top:5px;line-height:1.35}
+  .node.user{background:#15162c;border-color:rgba(255,255,255,.12)}
+  .node.owner{left:0;top:80px;width:220px}
+  .node.cf{left:300px;top:20px;width:250px;height:170px}
+  .node.cog{left:300px;top:320px;width:250px}
+  .node.api{left:640px;top:150px;width:240px}
+  .node.lam{left:970px;top:90px;width:240px}
+  .node.ddb{left:1300px;top:10px;width:172px}
+  .node.s3{left:1300px;top:360px;width:172px}
+  .node.rcp{left:0;top:350px;width:220px}
+  .node .split-list{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+  .node .split-list span{font-size:12px;color:#c7c4dd;display:flex;align-items:center;gap:6px}
+  .node .split-list i{width:4px;height:4px;border-radius:50%;background:var(--nc);display:block}
+  .wires text{font-size:12.5px;font-weight:600;letter-spacing:.2px;fill:#a7a5c0;stroke:#0f1024;stroke-width:4;paint-order:stroke;stroke-linejoin:round}
+  .s4 .foot{color:#7b7896;border-color:rgba(255,255,255,.09)}
+
+  /* ---------- slide 5 ---------- */
+  .s5 h2{font-size:54px;margin-top:14px;max-width:1000px}
+  .s5 .sub{font-size:15px;color:var(--muted);margin-top:8px}
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+  .path-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 26px;height:396px;position:relative;overflow:hidden;box-shadow:0 18px 45px rgba(40,30,95,.05);display:flex;flex-direction:column}
+  .steps{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:2px}
+  .path-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--pc,#6d5efc)}
+  .path-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .path-head .tag{font-size:9px;font-weight:700;letter-spacing:1.8px;color:var(--pc);text-transform:uppercase}
+  .path-head .num{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .path-head h3{font-size:24px;margin-top:3px}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:13px;margin-bottom:17px}
+  .step .n{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--deep);display:grid;place-items:center;font-size:11px;font-weight:700}
+  .step h4{font-size:14px;letter-spacing:-.1px;margin-bottom:3px}
+  .step p{font-size:12px;line-height:1.5;color:var(--muted)}
+  .rule-band{margin-top:22px;height:82px;border-radius:16px;background:#17182b;color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 28px;gap:30px}
+  .rule-item{display:flex;align-items:center;gap:12px;font-size:12.5px;color:#d9d5f5}
+  .rule-item b{color:#fff;font-weight:650}
+  .rule-item .ri{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#9c8fff;flex:0 0 auto}
+
+  /* ---------- slide 6 ---------- */
+  .s6 h2{font-size:54px;margin-top:14px}
+  .s6 .sub{font-size:14.5px;color:var(--muted);margin-top:7px}
+  .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:22px}
+  .sec-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px 22px;min-height:186px;position:relative;overflow:hidden}
+  .sec-card .tag{position:absolute;right:16px;top:16px;font-size:8px;letter-spacing:1.3px;color:var(--faint);font-weight:700}
+  .sec-card .ib{width:38px;height:38px;border-radius:10px;background:var(--ss);color:var(--sc);display:grid;place-items:center;margin-bottom:13px}
+  .sec-card h3{font-size:17.5px;margin-bottom:6px;letter-spacing:-.2px}
+  .sec-card p{font-size:11.8px;line-height:1.52;color:var(--muted)}
+  .closing{margin-top:17px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--muted)}
+  .closing b{color:var(--ink)}
+
+  /* ---------- slide 7 (dark product) ---------- */
+  .s7{background:#0f1024}
+  .s7 .head-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:16px;position:relative;z-index:2}
+  .s7 h2{font-size:52px;margin-top:10px;color:#fff}
+  .s7 .eyebrow{color:#9c8fff}
+  .s7 .lede{font-size:14px;color:#a7a5c0;margin-top:7px;max-width:560px}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:24px;position:relative;z-index:2}
+  .shot{display:flex;flex-direction:column;gap:12px}
+  .frame{background:#1a1c36;border:1px solid rgba(255,255,255,.10);border-radius:14px;overflow:hidden;box-shadow:0 24px 55px rgba(0,0,0,.35)}
+  .bar{height:30px;display:flex;align-items:center;gap:5px;padding:0 10px;background:#20223e;border-bottom:1px solid rgba(255,255,255,.07)}
+  .bar i{width:6px;height:6px;border-radius:50%;background:#454867;display:block}
+  .bar i:nth-child(1){background:#e06a7c}.bar i:nth-child(2){background:#dda84b}.bar i:nth-child(3){background:#43b38f}
+  .bar .addr{margin-left:8px;flex:1;background:#171932;border-radius:5px;padding:4px 8px;font-size:8px;color:#8b88a6;font-family:Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .frame img{display:block;width:100%;height:380px;object-fit:cover;object-position:top center}
+  .shot .cap{display:flex;align-items:baseline;justify-content:space-between}
+  .shot .cap b{font-size:13px;color:#fff;font-weight:650}
+  .shot .cap span{font-size:9px;letter-spacing:1.4px;color:#85829f;text-transform:uppercase}
+  .s7 .foot{color:#7b7896;border-color:rgba(255,255,255,.09)}
+  .live-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(60,198,162,.3);background:rgba(29,154,125,.10);color:#8ff0d0;padding:8px 13px;border-radius:30px;font-size:10.5px;letter-spacing:.4px}
+  .live-chip i{width:5px;height:5px;border-radius:50%;background:#3cc6a2;display:block;box-shadow:0 0 0 4px rgba(60,198,162,.12)}
+
+  /* ---------- slide 8 ---------- */
+  .s8 h2{font-size:54px;margin-top:12px}
+  .s8 .sub{font-size:14px;color:var(--muted);margin-top:7px}
+  .results{display:grid;grid-template-columns:1.06fr .94fr;gap:26px;margin-top:24px}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px 20px;height:132px;display:flex;flex-direction:column;justify-content:space-between}
+  .metric .v{font-size:40px;font-weight:750;letter-spacing:-2px;line-height:1}
+  .metric .l{font-size:10.5px;color:var(--muted);line-height:1.4}
+  .metric.hot{background:linear-gradient(145deg,#6d5efc,#4c3fd6);border-color:transparent;color:#fff;box-shadow:0 16px 36px rgba(76,63,214,.28)}
+  .metric.hot .l{color:#ddd8ff}
+  .verified{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 24px}
+  .verified h3{font-size:15px;margin-bottom:12px}
+  .vrow{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid #f0edf8;font-size:12px;color:var(--body)}
+  .vrow:last-child{border-bottom:none}
+  .vrow .ck{width:22px;height:22px;border-radius:50%;background:var(--mint-soft);color:var(--mint);display:grid;place-items:center;flex:0 0 auto}
+  .vrow b{margin-left:auto;font-size:11px;color:var(--mint);font-weight:650}
+  .chips{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+  .chip{border:1px solid #ded9f0;background:#fff;border-radius:30px;padding:7px 12px;font-size:10px;color:var(--muted)}
+  .chip b{color:var(--ink);font-weight:650}
+  .zero{display:inline-flex;align-items:center;gap:8px;background:#17182b;color:#fff;border-radius:30px;padding:8px 13px;font-size:10.5px}
+  .zero i{width:6px;height:6px;border-radius:50%;background:#3cc6a2;display:block}
+
+  /* ---------- slide 9 ---------- */
+  .s9{background:linear-gradient(125deg,#241a63 0%,#3b2fa8 42%,#5a4bea 72%,#7c5fe8 100%);color:#fff}
+  .s9 .o1{width:700px;height:700px;right:-260px;top:-320px;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 65%)}
+  .s9 .o2{width:620px;height:620px;left:-220px;bottom:-320px;background:radial-gradient(circle,rgba(255,190,160,.22),rgba(255,190,160,0) 70%)}
+  .s9 .eyebrow{color:#cfc7ff}
+  .s9 h2{font-size:54px;margin-top:14px;max-width:1050px}
+  .lessons{margin-top:28px;display:flex;flex-direction:column;position:relative;z-index:2}
+  .lesson{display:grid;grid-template-columns:80px 1fr 520px;gap:24px;align-items:start;padding:32px 0;border-top:1px solid rgba(255,255,255,.18)}
+  .lesson:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+  .lesson .n{font-size:13px;font-weight:700;letter-spacing:1.5px;color:#cfc7ff;padding-top:4px}
+  .lesson h3{font-size:26px;line-height:1.18;letter-spacing:-.5px;max-width:560px}
+  .lesson p{font-size:13px;line-height:1.55;color:#dcd7ff;padding-top:4px}
+  .s9 .foot{color:#c9c2ef;border-color:rgba(255,255,255,.18)}
+
+  /* ---------- slide 10 ---------- */
+  .s10{background:#0e0f1f;color:#fff}
+  .s10 .o1{width:720px;height:720px;right:-260px;top:-340px;background:radial-gradient(circle,rgba(109,94,252,.28),rgba(109,94,252,0) 68%)}
+  .s10 .o2{width:600px;height:600px;left:-240px;bottom:-360px;background:radial-gradient(circle,rgba(255,180,150,.16),rgba(255,180,150,0) 70%)}
+  .s10 .grid{display:grid;grid-template-columns:1fr .92fr;gap:60px;margin-top:44px;align-items:start;position:relative;z-index:2}
+  .s10 .eyebrow{color:#9c8fff}
+  .s10 h2{font-size:44px;margin-top:12px;color:#fff}
+  .future{margin-top:22px;display:flex;flex-direction:column;gap:9px}
+  .fut{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 13px}
+  .fut .fi{width:28px;height:28px;border-radius:8px;background:rgba(139,124,255,.14);color:#b3a8ff;display:grid;place-items:center;flex:0 0 auto}
+  .fut b{font-size:12px;font-weight:600;letter-spacing:-.1px;color:#eeebff}
+  .fut span{margin-left:auto;font-size:8.5px;letter-spacing:1.1px;color:#85829f;text-transform:uppercase}
+  .thanks{text-align:left;padding-top:4px}
+  .thanks .big{font-size:92px;line-height:.9;letter-spacing:-6px;font-weight:750}
+  .thanks .big em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-3px;background:linear-gradient(100deg,#b3a8ff,#f0b7d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .thanks .q{margin-top:18px;font-size:20px;color:#c9c5e6}
+  .thanks .who{margin-top:30px;display:flex;flex-direction:column;gap:5px;font-size:11px;color:#8f8ba8}
+  .thanks .who b{color:#fff;font-size:12px;font-weight:600}
+  .s10 .foot{color:#7b7896;border-color:rgba(255,255,255,.09)}
+
+  /* ---------- additions ---------- */
+  .stack-strip{position:absolute;left:64px;right:64px;bottom:86px;display:flex;align-items:center;gap:22px;padding-top:15px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
+  .stack-strip .lbl{font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .stack-strip .svc{display:flex;align-items:center;gap:7px;color:var(--muted);font-weight:600}
+  .stack-strip .svc i{width:5px;height:5px;border-radius:50%;background:#b7adf7;display:block}
+  .stack-strip .right{margin-left:auto;color:var(--faint);font-size:9px;letter-spacing:1.2px;text-transform:uppercase}
+  .idea-quote{position:absolute;left:64px;bottom:176px;width:720px;font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.25;letter-spacing:-.4px;color:#4c3fd6}
+  .idea-quote::before{content:"";display:block;width:42px;height:3px;background:#c9c0f8;border-radius:2px;margin-bottom:12px}
+
+  .sec-band{margin-top:18px;height:68px;border-radius:15px;background:#17182b;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:0 26px;gap:20px}
+  .sec-band .sb{display:flex;align-items:center;gap:10px;color:#d9d5f5;font-size:11.5px}
+  .sec-band .sb b{color:#fff;font-weight:650}
+  .sec-band .sb .si{width:25px;height:25px;border-radius:8px;background:rgba(255,255,255,.07);color:#9c8fff;display:grid;place-items:center;flex:0 0 auto}
+
+  .demo-flow{margin-top:22px;height:72px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);border-radius:15px;display:flex;align-items:center;gap:11px;padding:0 22px;position:relative;z-index:2}
+  .demo-flow .lbl{font-size:8.5px;letter-spacing:1.7px;color:#8b88a6;font-weight:700;margin-right:4px}
+  .demo-flow .st{font-size:11px;color:#d7d4ea;font-weight:600;white-space:nowrap}
+  .demo-flow .ar{color:#5b5878;font-size:13px}
+  .demo-flow .right{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:9.5px;color:#8ff0d0;letter-spacing:.3px}
+  .demo-flow .right i{width:5px;height:5px;border-radius:50%;background:#3cc6a2;display:block;box-shadow:0 0 0 4px rgba(60,198,162,.12)}
+
+  .verify-quote{position:absolute;left:64px;right:64px;bottom:120px;background:#17182b;border-radius:16px;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+  .verify-quote .k{font-size:8px;letter-spacing:1.8px;color:#8b88a6;text-transform:uppercase;font-weight:700}
+  .verify-quote .t{font-size:19px;color:#fff;font-weight:650;letter-spacing:-.3px;margin-top:3px}
+  .verify-quote .s{font-size:10.5px;color:#a7a5c0;max-width:430px;line-height:1.5;text-align:right}
+
+  .manifesto{position:absolute;left:64px;right:64px;bottom:110px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);padding-top:17px}
+  .manifesto .m{font-family:var(--serif);font-style:italic;font-size:32px;letter-spacing:-.5px;color:#fff}
+  .manifesto .n{font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;color:#cfc7ff}
+
+  .demo-strip{position:absolute;left:64px;right:64px;bottom:90px;height:70px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);border-radius:15px;display:flex;align-items:center;gap:18px;padding:0 22px;z-index:2}
+  .demo-strip .live{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#8ff0d0;font-weight:700;background:rgba(60,198,162,.14);padding:6px 10px;border-radius:20px}
+  .demo-strip .live i{width:5px;height:5px;border-radius:50%;background:#3cc6a2;display:block;box-shadow:0 0 0 4px rgba(60,198,162,.12)}
+  .demo-strip .url{font-family:Consolas,monospace;font-size:11px;color:#d7d4ea}
+  .demo-strip .acc{margin-left:auto;font-size:10px;color:#8f8ba8}
+
+  /* ---------- deck UI ---------- */  .deckbar{
+    position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;
+    display:flex;align-items:center;gap:12px;background:rgba(18,19,36,.86);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.10);border-radius:40px;padding:7px 12px;color:#fff;
+    box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:11px;
+  }
+  .deckbar button{width:26px;height:26px;border-radius:50%;border:none;background:rgba(255,255,255,.09);color:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center}
+  .deckbar button:hover{background:rgba(255,255,255,.18)}
+  .dots{display:flex;align-items:center;gap:5px}
+  .dots button{width:5px;height:5px;border-radius:50%;background:#54516e;padding:0}
+  .dots button.on{background:#9c8fff;width:16px;border-radius:4px}
+  .hint{color:#8b88a6;font-size:9.5px;letter-spacing:.4px;padding-right:4px}
+
+  /* ---------- capture ---------- */
+  html.capture, html.capture body{background:#fff;overflow:hidden}
+  html.capture body{padding:0;gap:0;display:block}
+  html.capture .stage{width:1600px;height:900px}
+  html.capture .slide{transform:none;border-radius:0;box-shadow:none}
+  html.capture .stage.capture-hidden{display:none}
+  html.capture .deckbar{display:none}
+  @media print{
+    html,body{background:#fff;padding:0;gap:0}
+    body{display:block}
+    .stage{width:1600px;height:900px}
+    .slide{transform:none;border-radius:0;box-shadow:none;break-after:page}
+    .deckbar{display:none}
+    @page{size:1600px 900px;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M6.2 12c0-2 1.4-3.4 3.1-3.4 2.5 0 3.9 6.8 6.5 6.8 1.7 0 3.1-1.5 3.1-3.4s-1.4-3.4-3.1-3.4c-2.6 0-4 6.8-6.5 6.8-1.7 0-3.1-1.4-3.1-3.4Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.6"/><rect x="4" y="14" width="16" height="6" rx="1.6"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 16v2.2A1.8 1.8 0 0 0 6.8 20h10.4a1.8 1.8 0 0 0 1.8-1.8V16"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.3 7 10 4.1-1.7 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><path d="m11 12 8 8m-3-3 2-2m-5-1 2-2"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/><path d="M5 11.5v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 9.5 4.2 4.2 0 0 1 17.5 18H7Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4M13 5l-2 14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4M4 5v5h5M4 13a8 8 0 0 0 14.6 4M20 19v-5h-5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5M17.5 14.5a5 5 0 0 1 3 4.5"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M9 4a2 2 0 0 1 4 0c0 .6-.2 1.1-.5 1.5H16a2 2 0 0 1 2 2v3.5c.4-.3.9-.5 1.5-.5a2 2 0 0 1 0 4c-.6 0-1.1-.2-1.5-.5V18a2 2 0 0 1-2 2h-3.5c.3-.4.5-.9.5-1.5a2 2 0 0 0-4 0c0 .6.2 1.1.5 1.5H6a2 2 0 0 1-2-2v-3.5c.4.3.9.5 1.5.5a2 2 0 0 0 0-4c-.6 0-1.1.2-1.5.5V8a2 2 0 0 1 2-2h3.5c-.3-.4-.5-.9-.5-1.5Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0 5-5m-5 5-5-5"/><path d="M5 20h14"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= SLIDE 1 ================= -->
+<div class="stage">
+<section class="slide s1" id="slide-1">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word">CloudDrop</div></div>
+    <div class="nav-meta"><span>UCS531 · Cloud Computing</span><span class="sep"></span><span>Lab Project</span><span class="sep"></span><span>November 2026</span></div>
+  </div>
+
+  <div class="title-grid">
+    <div class="title-copy">
+      <div class="eyebrow">Serverless document sharing</div>
+      <h1>Share files,<br><span class="serif grad-text">not</span> your<br>account.</h1>
+      <p class="lede">A private workspace for documents and the links that carry them. Upload once, set an expiry, and revoke access whenever you want — the recipient never needs to sign in.</p>
+      <div class="meta-row">
+        <div class="meta"><span>Submitted to</span><strong>Ms. Ishani Rana</strong><em>Course Instructor</em></div>
+        <div class="meta"><span>Institution</span><strong>Thapar Institute of Engineering &amp; Technology</strong><em>Department of Computer Science &amp; Engineering</em></div>
+      </div>
+    </div>
+
+    <div class="art">
+      <div class="back-card"></div>
+      <div class="link-card">
+        <div class="lc-top">
+          <div class="lc-label">Secure share link</div>
+          <div class="live"><i></i>Active</div>
+        </div>
+        <div class="file-line">
+          <div class="pdf-icon">PDF</div>
+          <div><div class="file-name">Q4-report.pdf</div><div class="file-sub">2.4 MB · uploaded just now</div></div>
+        </div>
+        <div class="link-box">
+          <svg class="icon" style="width:15px;height:15px"><use href="#i-link"/></svg>
+          <span class="url">d13wnhzzpv7mpv.cloudfront.net/s/9f2c…</span>
+          <span class="copy"><svg class="icon" style="width:15px;height:15px"><use href="#i-copy"/></svg></span>
+        </div>
+        <div class="lc-foot">
+          <span>Expires in</span>
+          <span class="countdown">01:00:00</span>
+        </div>
+      </div>
+      <div class="float f-expiry">
+        <div class="ic"><svg class="icon" style="width:17px;height:17px"><use href="#i-clock"/></svg></div>
+        <div><b>Link expires</b><small>Automatically, server-side</small></div>
+      </div>
+      <div class="float f-revoked">
+        <div class="ic"><svg class="icon" style="width:17px;height:17px"><use href="#i-shield"/></svg></div>
+        <div><b>Revoked</b><small>Access ends instantly</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="team">
+      <div class="person"><div class="avatar">PG</div><div><b>Priyam Goel</b><small>1024030691</small></div></div>
+      <div class="person"><div class="avatar">DK</div><div><b>Dev Kapla</b><small>1024030888</small></div></div>
+      <div class="person"><div class="avatar">AR</div><div><b>Ariha</b><small>1024030734</small></div></div>
+    </div>
+    <div class="page">01 / 10</div>
+  </div>
+</section>
+</div>
+
+<!-- ================= SLIDE 2 ================= -->
+<div class="stage">
+<section class="slide s2" id="slide-2">
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word">CloudDrop</div></div>
+    <div class="nav-meta"><span>The problem</span></div>
+  </div>
+
+  <div class="head-row">
+    <div>
+      <div class="eyebrow">Why we built it</div>
+      <h2 style="margin-top:14px">A share link should not<br>be a <span class="serif grad-text">forever</span> decision.</h2>
+    </div>
+    <p class="head-note">Everyday sharing tools trade control for convenience. The result is access that outlives its purpose — and storage that becomes public by accident.</p>
+  </div>
+
+  <div class="cards3">
+    <div class="problem-card" style="--tone:#d95c72;--soft:#fdebee;--sc:#d95c72;--ss:#fdebee">
+      <div class="ghost">01</div>
+      <div class="icon-badge"><svg class="icon"><use href="#i-infinity"/></svg></div>
+      <h3>Links outlive intent</h3>
+      <p>A drive link forwarded once can stay live for years. There is no expiry, and often no way to take it back.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="problem-card" style="--tone:#c98a1b;--soft:#fdf3df;--sc:#c98a1b;--ss:#fdf3df">
+      <div class="ghost">02</div>
+      <div class="icon-badge"><svg class="icon"><use href="#i-globe"/></svg></div>
+      <h3>Buckets go public</h3>
+      <p>“Just make it public” turns a URL into the only credential. One crawler or one forward and the file is exposed.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="problem-card" style="--tone:#3f8fe8;--soft:#e8f3ff;--sc:#3f8fe8;--ss:#e8f3ff">
+      <div class="ghost">03</div>
+      <div class="icon-badge"><svg class="icon"><use href="#i-server"/></svg></div>
+      <h3>Servers sit idle</h3>
+      <p>A small sharing feature should not require a patched, always-on server — or a bill that runs while nobody is uploading.</p>
+      <div class="rule"></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="band-text">Temporary access is a feature, <span>not an afterthought.</span></div>
+    <div class="arrow"><svg class="icon"><use href="#i-arrow"/></svg></div>
+  </div>
+
+  <div class="foot"><span>CloudDrop · Serverless document sharing</span><div class="page">02 / 10</div></div>
+</section>
+</div>
+
+<!-- ================= SLIDE 3 ================= -->
+<div class="stage">
+<section class="slide s3" id="slide-3">
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word">CloudDrop</div></div>
+    <div class="nav-meta"><span>The idea</span></div>
+  </div>
+
+  <div class="split">
+    <div>
+      <div class="eyebrow">Meet CloudDrop</div>
+      <h2>Upload once.<br>Share on <span class="serif grad-text">your</span> terms.</h2>
+      <p class="lede">A small, invite-only workspace that treats every link as a permission — with a clock attached.</p>
+      <div class="feats">
+        <div class="feat"><div class="fi"><svg class="icon" style="width:19px;height:19px"><use href="#i-clock"/></svg></div><div><b>Expiry by design</b><span>Five minutes to seven days, chosen when the link is created.</span></div></div>
+        <div class="feat"><div class="fi"><svg class="icon" style="width:19px;height:19px"><use href="#i-shield"/></svg></div><div><b>Revoke in one click</b><span>The next page load or download fails with 410 Gone.</span></div></div>
+        <div class="feat"><div class="fi"><svg class="icon" style="width:19px;height:19px"><use href="#i-users"/></svg></div><div><b>No account for the recipient</b><span>A link is enough; no sign-up, no AWS credentials.</span></div></div>
+        <div class="feat"><div class="fi"><svg class="icon" style="width:19px;height:19px"><use href="#i-lock"/></svg></div><div><b>Private by default</b><span>Files stay in a private bucket. The link is the only key.</span></div></div>
+      </div>
+    </div>
+
+    <div class="mock">
+      <div class="mock-top">
+        <div class="mock-brand"><span class="mm">CD</span> Workspace</div>
+        <div class="mock-user">owner@clouddrop.demo</div>
+      </div>
+      <div class="file-card">
+        <div class="pdf-icon">PDF</div>
+        <div><div class="nm">Q4-report.pdf</div><div class="sub">2.4 MB · uploaded 2 minutes ago</div></div>
+        <div class="ready">READY</div>
+      </div>
+      <div class="share-panel">
+        <div class="sp-head"><b>Create a link</b><span>Server-checked on every open</span></div>
+        <div class="pills">
+          <div class="pill on">5 minutes</div><div class="pill">1 hour</div><div class="pill">24 hours</div><div class="pill">7 days</div>
+        </div>
+        <div class="create-btn"><svg class="icon" style="width:14px;height:14px"><use href="#i-link"/></svg>Create share link</div>
+        <div class="result">
+          <svg class="icon" style="width:13px;height:13px;color:#b3a8ff"><use href="#i-link"/></svg>
+          <span class="url">d13wnhzzpv7mpv.cloudfront.net/s/9f2c…</span>
+          <span class="stat"><i></i>Active · 4:59</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="idea-quote">The recipient sees a file,<br>not a workspace.</div>
+
+  <div class="stack-strip">
+    <span class="lbl">Built on</span>
+    <span class="svc"><i></i>Cognito</span>
+    <span class="svc"><i></i>API Gateway</span>
+    <span class="svc"><i></i>Lambda</span>
+    <span class="svc"><i></i>DynamoDB</span>
+    <span class="svc"><i></i>S3</span>
+    <span class="svc"><i></i>CloudFront</span>
+    <span class="right">All managed · zero servers</span>
+  </div>
+
+  <div class="foot"><span>CloudDrop · Serverless document sharing</span><div class="page">03 / 10</div></div>
+</section>
+</div>
+
+<!-- ================= SLIDE 4 ================= -->
+<div class="stage">
+<section class="slide dark s4" id="slide-4">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word" style="color:#fff">CloudDrop</div></div>
+    <div class="nav-meta"><span>Architecture</span></div>
+  </div>
+
+  <div class="head-row">
+    <div>
+      <div class="eyebrow">Built on AWS</div>
+      <h2 style="margin-top:12px">Six managed services.<br><span class="serif" style="color:#b3a8ff">Zero</span> servers.</h2>
+      <p class="lede">Every request is checked; every byte goes straight to storage.</p>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <svg class="wires" viewBox="0 0 1472 620">
+      <defs>
+        <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8b7cff"/></marker>
+        <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#3cc6a2"/></marker>
+        <marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e0a63a"/></marker>
+      </defs>
+      <path d="M220 120 L300 80" fill="none" stroke="#8b7cff" stroke-width="2" marker-end="url(#aw)"/>
+      <text x="258" y="92" text-anchor="middle">load SPA</text>
+      <path d="M220 196 L300 330" fill="none" stroke="#e0a63a" stroke-width="2" marker-end="url(#aa)"/>
+      <text x="246" y="280" text-anchor="end">sign in</text>
+      <path d="M550 90 L640 190" fill="none" stroke="#8b7cff" stroke-width="2" marker-end="url(#aw)"/>
+      <text x="588" y="132" text-anchor="middle">API calls</text>
+      <path d="M550 375 L640 250" fill="none" stroke="#e0a63a" stroke-width="2" marker-end="url(#aa)"/>
+      <text x="610" y="335">JWT</text>
+      <path d="M880 200 L970 190" fill="none" stroke="#8b7cff" stroke-width="2" marker-end="url(#aw)"/>
+      <text x="925" y="182" text-anchor="middle">invoke</text>
+      <path d="M1120 90 L1300 60" fill="none" stroke="#3cc6a2" stroke-width="2" marker-end="url(#am)"/>
+      <text x="1208" y="58" text-anchor="middle">metadata</text>
+      <path d="M1210 230 L1300 400" fill="none" stroke="#3cc6a2" stroke-width="2" marker-end="url(#am)"/>
+      <text x="1240" y="318" text-anchor="end">presign</text>
+      <path d="M110 80 V4 H1495 V405 H1472" fill="none" stroke="#8b7cff" stroke-width="1.8" stroke-dasharray="6 7" marker-end="url(#aw)"/>
+      <text x="760" y="16" text-anchor="middle">direct upload · pre-signed POST</text>
+      <path d="M220 400 H255 V240 H425 V190" fill="none" stroke="#3cc6a2" stroke-width="2" marker-end="url(#am)"/>
+      <text x="336" y="232" text-anchor="middle">open /s/{token}</text>
+      <path d="M1386 510 V570 H110 V466" fill="none" stroke="#3cc6a2" stroke-width="2" stroke-dasharray="6 7" marker-end="url(#am)"/>
+      <text x="700" y="562" text-anchor="middle">download · fresh 60-second URL</text>
+    </svg>
+
+    <div class="node owner user" style="--nc:#8b7cff"><div class="cat">Owner</div><div class="ttl">Browser</div><div class="sub">React SPA · Cognito ID token</div></div>
+    <div class="node cf" style="--nc:#4f8ff7"><div class="cat">Edge</div><div class="ttl">CloudFront</div><div class="split-list"><span><i></i>SPA hosting</span><span><i></i>Share page /s/{token}</span></div></div>
+    <div class="node cog" style="--nc:#e0a63a"><div class="cat">Auth</div><div class="ttl">Cognito</div><div class="sub">Invite-only user pool</div></div>
+    <div class="node api" style="--nc:#8b7cff"><div class="cat">API</div><div class="ttl">API Gateway</div><div class="sub">HTTP API · JWT authorizer</div></div>
+    <div class="node lam" style="--nc:#8b7cff"><div class="cat">Compute</div><div class="ttl">Lambda × 3</div><div class="sub">files · shares · public-download</div><div class="sub" style="margin-top:7px;color:#7f7c9c">Node.js 22 · arm64</div></div>
+    <div class="node ddb" style="--nc:#3cc6a2"><div class="cat">Data</div><div class="ttl">DynamoDB</div><div class="sub">one table + 4 GSIs</div></div>
+    <div class="node s3" style="--nc:#3cc6a2"><div class="cat">Storage</div><div class="ttl">S3</div><div class="sub">Private · SSE-S3<br>Block Public Access</div></div>
+    <div class="node rcp user" style="--nc:#3cc6a2"><div class="cat">Recipient</div><div class="ttl">Browser</div><div class="sub">No account · no credentials</div></div>
+  </div>
+
+  <div class="foot"><span>CloudDrop · Architecture on AWS · ap-south-1</span><div class="page">04 / 10</div></div>
+</section>
+</div>
+
+<!-- ================= SLIDE 5 ================= -->
+<div class="stage">
+<section class="slide s5" id="slide-5">
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word">CloudDrop</div></div>
+    <div class="nav-meta"><span>How it works</span></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:16px">Under the hood</div>
+  <h2>Two paths. One rule:<br>validate at <span class="serif grad-text">access</span> time.</h2>
+  <p class="sub">Uploads avoid the API tier. Downloads always pass through it.</p>
+
+  <div class="paths">
+    <div class="path-card" style="--pc:#6d5efc">
+      <div class="path-head"><div><div class="tag">Path 01 · Owner</div><h3>Upload &amp; share</h3></div><div class="num">4 steps</div></div>
+      <div class="steps">
+      <div class="step"><div class="n">1</div><div><h4>Ask for an upload</h4><p>The SPA calls <b>POST /files</b> with name, size and type. Lambda checks the quota and writes a PENDING record.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h4>Send the bytes to S3</h4><p>Lambda returns a pre-signed POST with a <b>content-length-range</b>. The browser uploads directly — no file passes through Lambda.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h4>Verify, then mark READY</h4><p><b>POST /files/{id}/complete</b> triggers a HeadObject check. Only a matching object becomes usable.</p></div></div>
+      <div class="step" style="margin-bottom:0"><div class="n">4</div><div><h4>Create a link</h4><p>Lambda generates a 256-bit token, stores its hash, and returns a CloudFront link with the chosen expiry.</p></div></div>
+      </div>
+    </div>
+
+    <div class="path-card" style="--pc:#1d9a7d">
+      <div class="path-head"><div><div class="tag">Path 02 · Recipient</div><h3>Open &amp; download</h3></div><div class="num">4 checks</div></div>
+      <div class="steps">
+      <div class="step"><div class="n">1</div><div><h4>Open the share page</h4><p><b>/s/{token}</b> is served by CloudFront. The recipient needs no CloudDrop or AWS account.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h4>Resolve the token</h4><p>The public Lambda hashes the token and looks it up in <b>TokenIndex</b>; the raw token is never stored in a public field.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h4>Check live state</h4><p>READY? Not revoked? Not expired? Under the download cap? Every answer comes from DynamoDB on every request.</p></div></div>
+      <div class="step" style="margin-bottom:0"><div class="n">4</div><div><h4>Issue a 60-second URL</h4><p>Only then does S3 sign a short-lived download URL. Revoke or expiry turns the next click into <b>410 Gone</b>.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-band">
+    <div class="rule-item"><div class="ri"><svg class="icon" style="width:17px;height:17px"><use href="#i-upload"/></svg></div><div><b>File bytes never touch Lambda.</b> Smaller payloads, lower cost, S3-native size enforcement.</div></div>
+    <div class="rule-item"><div class="ri"><svg class="icon" style="width:17px;height:17px"><use href="#i-shield"/></svg></div><div><b>Every click re-checks DynamoDB.</b> Revocation is a state change, not a link that quietly lives on.</div></div>
+  </div>
+
+  <div class="foot"><span>CloudDrop · Upload and access flows</span><div class="page">05 / 10</div></div>
+</section>
+</div>
+
+<!-- ================= SLIDE 6 ================= -->
+<div class="stage">
+<section class="slide s6" id="slide-6">
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word">CloudDrop</div></div>
+    <div class="nav-meta"><span>Security</span></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:16px">Security by design</div>
+  <h2>Security is a <span class="serif grad-text">check</span>,<br>not a screen.</h2>
+  <p class="sub">Six controls that hold even when a client ignores the UI.</p>
+
+  <div class="grid6">
+    <div class="sec-card" style="--sc:#1d9a7d;--ss:#e5f8f1">
+      <div class="tag">EXPOSURE</div><div class="ib"><svg class="icon" style="width:19px;height:19px"><use href="#i-lock"/></svg></div>
+      <h3>Private by default</h3><p>Both buckets block public access. The frontend is reachable only through CloudFront with OAC; unsigned object URLs return 403.</p>
+    </div>
+    <div class="sec-card" style="--sc:#6d5efc;--ss:#efedff">
+      <div class="tag">GUESSING</div><div class="ib"><svg class="icon" style="width:19px;height:19px"><use href="#i-key"/></svg></div>
+      <h3>Capability, not URL</h3><p>A 256-bit random token; only its SHA-256 hash is indexed. Tokens are excluded from logs and public responses.</p>
+    </div>
+    <div class="sec-card" style="--sc:#6d5efc;--ss:#efedff">
+      <div class="tag">REVOCATION</div><div class="ib"><svg class="icon" style="width:19px;height:19px"><use href="#i-refresh"/></svg></div>
+      <h3>Revocation is real</h3><p>The public Lambda reads live state on every request. A revoked link fails on the very next open or download.</p>
+    </div>
+    <div class="sec-card" style="--sc:#c98a1b;--ss:#fdf3df">
+      <div class="tag">LEAKAGE</div><div class="ib"><svg class="icon" style="width:19px;height:19px"><use href="#i-clock"/></svg></div>
+      <h3>60-second downloads</h3><p>The final S3 URL is minted only after validation. A copied URL has a maximum useful life of one minute.</p>
+    </div>
+    <div class="sec-card" style="--sc:#3f8fe8;--ss:#e8f3ff">
+      <div class="tag">PRIVILEGE</div><div class="ib"><svg class="icon" style="width:19px;height:19px"><use href="#i-users"/></svg></div>
+      <h3>Least privilege</h3><p>Per-function IAM roles scoped to one bucket prefix, one table and the indexes each handler needs.</p>
+    </div>
+    <div class="sec-card" style="--sc:#d95c72;--ss:#fdebee">
+      <div class="tag">ABUSE</div><div class="ib"><svg class="icon" style="width:19px;height:19px"><use href="#i-shield"/></svg></div>
+      <h3>Bounded by default</h3><p>2 MB per file, 100 MB per account, 5 active links, 50 downloads per link, 10 req/s throttling and budget alerts.</p>
+    </div>
+  </div>
+
+  <div class="sec-band">
+    <div class="sb"><div class="si"><svg class="icon" style="width:14px;height:14px"><use href="#i-lock"/></svg></div><span><b>Private S3</b> · Block Public Access</span></div>
+    <div class="sb"><div class="si"><svg class="icon" style="width:14px;height:14px"><use href="#i-key"/></svg></div><span><b>256-bit tokens</b> · only hashes indexed</span></div>
+    <div class="sb"><div class="si"><svg class="icon" style="width:14px;height:14px"><use href="#i-clock"/></svg></div><span><b>60-second URLs</b> · validated before signing</span></div>
+  </div>
+
+  <div class="closing"><svg class="icon" style="width:15px;height:15px;color:#1d9a7d"><use href="#i-lock"/></svg><span>The bucket stays private. <b>The link is the only key.</b></span></div>
+
+  <div class="foot"><span>CloudDrop · Security and abuse controls</span><div class="page">06 / 10</div></div>
+</section>
+</div>
+
+<!-- ================= SLIDE 7 ================= -->
+<div class="stage">
+<section class="slide s7" id="slide-7">
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word" style="color:#fff">CloudDrop</div></div>
+    <div class="nav-meta"><span>Product</span></div>
+  </div>
+
+  <div class="head-row">
+    <div>
+      <div class="eyebrow">Live on AWS</div>
+      <h2>The product, <span class="serif" style="color:#b3a8ff">live.</span></h2>
+      <p class="lede">Three screens, one flow: sign in, upload, share. The recipient never sees the workspace.</p>
+    </div>
+    <div class="live-chip"><i></i>Deployed · ap-south-1</div>
+  </div>
+
+  <div class="shots">
+    <div class="shot">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><div class="addr">d13wnhzzpv7mpv.cloudfront.net</div></div>
+        <img src="../report/assets/landing-crop.png" alt="CloudDrop landing page">
+      </div>
+      <div class="cap"><b>Landing</b><span>Invite-only sign-in</span></div>
+    </div>
+    <div class="shot">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><div class="addr">d13wnhzzpv7mpv.cloudfront.net/workspace</div></div>
+        <img src="../screenshots/dashboard.png" alt="CloudDrop workspace">
+      </div>
+      <div class="cap"><b>Workspace</b><span>Upload · limits · files</span></div>
+    </div>
+    <div class="shot">
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><div class="addr">d13wnhzzpv7mpv.cloudfront.net/s/9f2c…</div></div>
+        <img src="../report/assets/share-crop.png" alt="CloudDrop share page">
+      </div>
+      <div class="cap"><b>Share page</b><span>Preview · download</span></div>
+    </div>
+  </div>
+
+  <div class="demo-flow">
+    <div class="lbl">DEMO FLOW</div>
+    <div class="st">Sign in</div><div class="ar">→</div>
+    <div class="st">Upload</div><div class="ar">→</div>
+    <div class="st">Share 5 min</div><div class="ar">→</div>
+    <div class="st">Open in incognito</div><div class="ar">→</div>
+    <div class="st">Download</div><div class="ar">→</div>
+    <div class="st">Revoke</div><div class="ar">→</div>
+    <div class="st" style="color:#ff9cab">410 Gone</div>
+    <div class="right"><i></i>Rehearsed against the live stack</div>
+  </div>
+
+  <div class="foot"><span>CloudDrop · Deployed 2 November 2026 · CloudFront + API Gateway</span><div class="page">07 / 10</div></div>
+</section>
+</div>
+
+<!-- ================= SLIDE 8 ================= -->
+<div class="stage">
+<section class="slide s8" id="slide-8">
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word">CloudDrop</div></div>
+    <div class="nav-meta"><span>Results</span></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:14px">Results</div>
+  <h2>Measured, <span class="serif grad-text">not assumed.</span></h2>
+  <p class="sub">The backend suite plus end-to-end and adversarial checks against the deployed stack.</p>
+
+  <div class="results">
+    <div class="metrics">
+      <div class="metric hot"><div class="v">12/12</div><div class="l">unit tests passing<br>Vitest · 1.44 s</div></div>
+      <div class="metric"><div class="v">410</div><div class="l">returned by revoked<br>and expired links</div></div>
+      <div class="metric"><div class="v">60<span style="font-size:18px;letter-spacing:-.5px">s</span></div><div class="l">maximum life of a<br>download URL</div></div>
+      <div class="metric"><div class="v">&lt;$0.05</div><div class="l">expected demo cost<br>on a pay-as-you-go account</div></div>
+    </div>
+
+    <div class="verified">
+      <h3>Verified on the live stack</h3>
+      <div class="vrow"><div class="ck"><svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg></div>Anonymous download without an account<b>PASS</b></div>
+      <div class="vrow"><div class="ck"><svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg></div>Revoked link fails on the next request<b>PASS</b></div>
+      <div class="vrow"><div class="ck"><svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg></div>Expired link returns 410 Gone<b>PASS</b></div>
+      <div class="vrow"><div class="ck"><svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg></div>Second account cannot see or fetch files<b>PASS</b></div>
+      <div class="vrow"><div class="ck"><svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg></div>Raw S3 object URL returns 403<b>PASS</b></div>
+      <div class="vrow"><div class="ck"><svg class="icon" style="width:12px;height:12px"><use href="#i-check"/></svg></div>No credentials or tokens in the repository<b>PASS</b></div>
+    </div>
+  </div>
+
+  <div class="chips">
+    <div class="zero"><i></i>0 servers running</div>
+    <div class="chip"><b>2 MB</b> per file</div>
+    <div class="chip"><b>100 MB</b> per account</div>
+    <div class="chip"><b>5</b> active links</div>
+    <div class="chip"><b>50</b> downloads / link</div>
+    <div class="chip"><b>7 days</b> maximum expiry</div>
+  </div>
+
+  <div class="verify-quote">
+    <div>
+      <div class="k">Bottom line</div>
+      <div class="t">Every claim on this slide was observed on the deployed stack.</div>
+    </div>
+    <div class="s">Not inferred from a local mock — twelve unit tests, an end-to-end flow and an adversarial matrix against CloudFront, API Gateway, Lambda, DynamoDB and S3.</div>
+  </div>
+
+  <div class="foot"><span>CloudDrop · Verification summary</span><div class="page">08 / 10</div></div>
+</section>
+</div>
+
+<!-- ================= SLIDE 9 ================= -->
+<div class="stage">
+<section class="slide s9" id="slide-9">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="chrome">
+    <div class="brand"><div class="mark" style="background:rgba(255,255,255,.16);box-shadow:none">CD</div><div class="word" style="color:#fff">CloudDrop</div></div>
+    <div class="nav-meta"><span>Conclusion</span></div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:16px">What we learned</div>
+  <h2>Three things we would tell<br>the next team.</h2>
+
+  <div class="lessons">
+    <div class="lesson">
+      <div class="n">01</div>
+      <h3>A pre-signed URL is a capability, not a permission.</h3>
+      <p>Once S3 signs it, S3 will honour it until it expires. Revocation only becomes real when every download passes through code that checks current state first.</p>
+    </div>
+    <div class="lesson">
+      <div class="n">02</div>
+      <h3>Keep bytes out of the request path.</h3>
+      <p>Direct-to-S3 uploads sidestep Lambda's payload limit, cut cost and keep the API tier small. Let storage enforce size; let Lambda verify it.</p>
+    </div>
+    <div class="lesson">
+      <div class="n">03</div>
+      <h3>TTL is cleanup, not access control.</h3>
+      <p>DynamoDB TTL can lag by up to 48 hours. Expiry and revocation must be checked against the clock and the record on every request.</p>
+    </div>
+  </div>
+
+  <div class="manifesto"><div class="m">A link is only as powerful as the check behind it.</div><div class="n">CloudDrop · 2026</div></div>
+
+  <div class="foot"><span>CloudDrop · Conclusion</span><div class="page">09 / 10</div></div>
+</section>
+</div>
+
+<!-- ================= SLIDE 10 ================= -->
+<div class="stage">
+<section class="slide s10" id="slide-10">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="chrome">
+    <div class="brand"><div class="mark">CD</div><div class="word" style="color:#fff">CloudDrop</div></div>
+    <div class="nav-meta"><span>Thank you</span></div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="eyebrow">Future scope</div>
+      <h2>What comes next.</h2>
+      <div class="future">
+        <div class="fut"><div class="fi"><svg class="icon" style="width:15px;height:15px"><use href="#i-key"/></svg></div><b>Password-protected links</b><span>Access</span></div>
+        <div class="fut"><div class="fi"><svg class="icon" style="width:15px;height:15px"><use href="#i-mail"/></svg></div><b>Email delivery with SES</b><span>Reach</span></div>
+        <div class="fut"><div class="fi"><svg class="icon" style="width:15px;height:15px"><use href="#i-shield"/></svg></div><b>Malware scanning</b><span>Trust</span></div>
+        <div class="fut"><div class="fi"><svg class="icon" style="width:15px;height:15px"><use href="#i-search"/></svg></div><b>Download audit trail</b><span>Visibility</span></div>
+        <div class="fut"><div class="fi"><svg class="icon" style="width:15px;height:15px"><use href="#i-code"/></svg></div><b>CI/CD with GitHub OIDC</b><span>Delivery</span></div>
+        <div class="fut"><div class="fi"><svg class="icon" style="width:15px;height:15px"><use href="#i-upload"/></svg></div><b>Resumable multipart uploads</b><span>Scale</span></div>
+      </div>
+    </div>
+    <div class="thanks">
+      <div class="big">Thank <em>you.</em></div>
+      <div class="q">Questions?</div>
+      <div class="who">
+        <b>Priyam Goel · Dev Kapla · Ariha</b>
+        <span>UCS531: Cloud Computing · Friday 1:50 PM</span>
+        <span>Submitted to Ms. Ishani Rana</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-strip">
+    <div class="live"><i></i>Live demo</div>
+    <div class="url">d13wnhzzpv7mpv.cloudfront.net</div>
+    <div class="acc">owner@clouddrop.demo · viewer@clouddrop.demo</div>
+  </div>
+
+  <div class="foot"><span>CloudDrop · Serverless Document Sharing Platform · Thapar Institute of Engineering &amp; Technology</span><div class="page">10 / 10</div></div>
+</section>
+</div>
+
+<div class="deckbar">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Next slide">›</button>
+  <span class="hint">← → to navigate</span>
+</div>
+
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const capture = params.get('capture');
+  const stages = Array.from(document.querySelectorAll('.stage'));
+  if (capture !== null) {
+    document.documentElement.classList.add('capture');
+    stages.forEach((s, i) => s.classList.toggle('capture-hidden', String(i + 1) !== String(capture)));
+    return;
+  }
+
+  const root = document.documentElement;
+  function fit() {
+    const pad = window.innerWidth > 900 ? 56 : 16;
+    const scale = Math.min(1, (window.innerWidth - pad) / 1600);
+    root.style.setProperty('--fit', scale.toFixed(4));
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  const dots = document.getElementById('dots');
+  stages.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    b.addEventListener('click', () => stages[i].scrollIntoView({behavior:'smooth', block:'center'}));
+    dots.appendChild(b);
+  });
+  const dotEls = Array.from(dots.children);
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = stages.indexOf(e.target);
+        dotEls.forEach((d, j) => d.classList.toggle('on', i === j));
+      }
+    });
+  }, {threshold: 0.55});
+  stages.forEach(s => io.observe(s));
+
+  function current() {
+    let best = 0, bestDist = Infinity;
+    stages.forEach((s, i) => {
+      const r = s.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    return best;
+  }
+  function go(delta) {
+    const i = Math.max(0, Math.min(stages.length - 1, current() + delta));
+    stages[i].scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+  });
+})();
+</script>
+</body>
+</html>

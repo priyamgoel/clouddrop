@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CloudDrop - Everything We Need to Know</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 13mm 15mm 13mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  :root {
+    --ink: #171a2b;
+    --muted: #5b6178;
+    --line: #d9dcea;
+    --indigo: #4f46e5;
+    --indigo-dark: #312e81;
+    --indigo-soft: #eef0ff;
+    --green: #047857;
+    --green-soft: #e9f8f1;
+    --amber: #92400e;
+    --amber-soft: #fff7e7;
+    --red: #b42318;
+    --red-soft: #fff0ee;
+    --slate-soft: #f4f6fb;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 9.35pt;
+    line-height: 1.4;
+    background: #fff;
+  }
+
+  p { margin: 0 0 7px; }
+  ul, ol { margin: 5px 0 9px 18px; padding: 0; }
+  li { margin: 0 0 4px; }
+
+  strong { color: #111427; }
+
+  h1 {
+    font-size: 20pt;
+    line-height: 1.15;
+    letter-spacing: -0.4px;
+    margin: 0 0 4px;
+    color: var(--indigo-dark);
+    break-after: avoid;
+  }
+
+  h1 .num {
+    display: inline-block;
+    min-width: 27px;
+    color: var(--indigo);
+    font-size: 15pt;
+    vertical-align: 3px;
+  }
+
+  h2 {
+    font-size: 12pt;
+    line-height: 1.25;
+    margin: 11px 0 4px;
+    color: #22243a;
+    break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10.4pt;
+    margin: 10px 0 4px;
+    color: #22243a;
+    break-after: avoid;
+  }
+
+  .section {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 2px solid #eef0ff;
+  }
+
+  .section.newpage {
+    break-before: page;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--indigo);
+    margin-bottom: 3px;
+  }
+
+  .lede {
+    font-size: 10.6pt;
+    color: #33374e;
+    margin: 4px 0 9px;
+  }
+
+  .muted { color: var(--muted); }
+  .small { font-size: 8.4pt; }
+  .tiny { font-size: 7.7pt; }
+
+  .cover {
+    min-height: 258mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    break-after: page;
+  }
+
+  .cover-band {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4f46e5 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 28px 30px 30px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 46px;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #fff;
+    color: #312e81;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .cover h1 {
+    color: #fff;
+    font-size: 37pt;
+    letter-spacing: -1.4px;
+    margin: 0 0 8px;
+  }
+
+  .cover h1 span {
+    color: #c7d2fe;
+  }
+
+  .cover-sub {
+    font-size: 13pt;
+    color: #e0e7ff;
+    max-width: 150mm;
+    line-height: 1.4;
+  }
+
+  .cover-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    font-size: 8.2pt;
+    color: #e0e7ff;
+    letter-spacing: 0.4px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 26px;
+    padding: 18px 4px 0;
+  }
+
+  .cover-meta .label {
+    display: block;
+    font-size: 7.3pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .cover-meta .value {
+    font-size: 9.5pt;
+    color: #24273c;
+  }
+
+  .cover-links {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: var(--slate-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 8.7pt;
+  }
+
+  .cover-links div { margin: 3px 0; }
+  .cover-links code { font-size: 8.4pt; }
+
+  .toc {
+    margin-top: 15px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 20px;
+  }
+
+  .toc-item {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px dotted #d7daea;
+    font-size: 9.1pt;
+  }
+
+  .toc-item .n {
+    color: var(--indigo);
+    font-weight: 700;
+    min-width: 17px;
+  }
+
+  .box {
+    padding: 8px 11px;
+    border-radius: 8px;
+    margin: 7px 0 9px;
+    border: 1px solid var(--line);
+    background: var(--slate-soft);
+  }
+
+  .box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+
+  .box.indigo { background: var(--indigo-soft); border-color: #c7cbfa; }
+  .box.green { background: var(--green-soft); border-color: #b7e7d3; }
+  .box.amber { background: var(--amber-soft); border-color: #f1d8a6; }
+  .box.red { background: var(--red-soft); border-color: #f1c0bb; }
+
+  .box-title {
+    display: block;
+    font-size: 7.5pt;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--indigo);
+    margin-bottom: 3px;
+  }
+
+  .box.green .box-title { color: var(--green); }
+  .box.amber .box-title { color: var(--amber); }
+  .box.red .box-title { color: var(--red); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px;
+    font-size: 8.55pt;
+    break-inside: auto;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  th {
+    text-align: left;
+    background: #f0f2f9;
+    color: #343850;
+    font-size: 7.9pt;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    padding: 5px 7px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  td {
+    padding: 5px 7px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) td { background: #fafbff; }
+
+  code {
+    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-size: 8.4pt;
+    background: #f2f3f8;
+    border-radius: 4px;
+    padding: 1px 4px;
+    color: #2d2f45;
+  }
+
+  pre {
+    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-size: 7.9pt;
+    line-height: 1.45;
+    background: #171a2b;
+    color: #e9ecff;
+    padding: 8px 10px;
+    border-radius: 7px;
+    margin: 6px 0 10px;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: 7.9pt;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: #fff;
+    break-inside: avoid;
+  }
+
+  .card h3 { margin-top: 0; }
+
+  .stat {
+    text-align: center;
+    padding: 8px 6px;
+    background: var(--indigo-soft);
+    border: 1px solid #c7cbfa;
+    border-radius: 8px;
+  }
+
+  .stat strong {
+    display: block;
+    font-size: 15pt;
+    color: var(--indigo-dark);
+    line-height: 1.1;
+  }
+
+  .stat span {
+    font-size: 7.6pt;
+    color: var(--muted);
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin: 7px 0 10px;
+    font-size: 8.3pt;
+  }
+
+  .flow .step {
+    background: var(--indigo-soft);
+    border: 1px solid #c7cbfa;
+    color: var(--indigo-dark);
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-weight: 600;
+  }
+
+  .flow .arrow {
+    color: var(--indigo);
+    font-weight: 800;
+  }
+
+  .screens {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 7px;
+    break-inside: avoid;
+  }
+
+  .shot {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    background: #fff;
+    break-inside: avoid;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    max-height: 58mm;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .shot .cap {
+    padding: 4px 7px;
+    font-size: 7.6pt;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  .qa {
+    padding: 4px 0 5px;
+    border-bottom: 1px solid #eceef7;
+    break-inside: avoid;
+  }
+
+  .qa .q {
+    margin: 0 0 1px;
+    font-weight: 700;
+    color: #20233a;
+  }
+
+  .qa .a {
+    margin: 0;
+    color: #3f4359;
+  }
+
+  .qa .q span {
+    color: var(--indigo);
+    margin-right: 5px;
+  }
+
+  .checklist {
+    list-style: none;
+    margin-left: 0;
+  }
+
+  .checklist li {
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 9px;
+    height: 9px;
+    border: 1.4px solid #9aa1bd;
+    border-radius: 2px;
+  }
+
+  .kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid #c9cde0;
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #f7f8fc;
+    font-size: 8pt;
+    font-weight: 600;
+  }
+
+  .footer-note {
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    font-size: 7.6pt;
+    color: var(--muted);
+  }
+
+  .no-break { break-inside: avoid; }
+
+  .page-break { break-before: page; }
+
+  a { color: var(--indigo); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-band">
+      <div class="brand">
+        <span class="brand-mark">CD</span>
+        <span class="brand-name">CloudDrop</span>
+      </div>
+      <h1>Everything<br><span>we need to know.</span></h1>
+      <p class="cover-sub">
+        A practical team handbook for understanding, explaining, and demoing
+        our serverless document-sharing project.
+      </p>
+      <span class="cover-tag">Internal team copy - not a formal report</span>
+    </div>
+
+    <div class="cover-meta">
+      <div>
+        <span class="label">Project</span>
+        <span class="value">CloudDrop - Serverless Document Sharing Platform</span>
+      </div>
+      <div>
+        <span class="label">Course / lab</span>
+        <span class="value">UCS531 Cloud Computing - Friday 1:50 PM</span>
+      </div>
+      <div>
+        <span class="label">Instructor</span>
+        <span class="value">Ms. Ishani Rana</span>
+      </div>
+      <div>
+        <span class="label">Team</span>
+        <span class="value">Priyam Goel (1024030691)<br>Ariha (1024030734)<br>Dev Kapla (1024030888)</span>
+      </div>
+      <div>
+        <span class="label">Region / stack</span>
+        <span class="value"><code>ap-south-1</code> / <code>clouddrop</code></span>
+      </div>
+      <div>
+        <span class="label">Status</span>
+        <span class="value">Deployed and demo-tested (2 Nov 2026)</span>
+      </div>
+    </div>
+
+    <div class="cover-links">
+      <div><strong>Live app:</strong> <code>https://d13wnhzzpv7mpv.cloudfront.net</code></div>
+      <div><strong>API:</strong> <code>https://8051j2i736.execute-api.ap-south-1.amazonaws.com/prod</code></div>
+      <div><strong>Owner login:</strong> <code>owner@clouddrop.demo</code> &nbsp; <strong>Viewer:</strong> <code>viewer@clouddrop.demo</code></div>
+      <div class="muted">Passwords are set through <code>DEMO_OWNER_PASSWORD</code> and <code>DEMO_VIEWER_PASSWORD</code>. Write them in the demo box before presenting.</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Built with Cognito, API Gateway, Lambda, DynamoDB, S3, and CloudFront. No EC2. No always-on server.
+  </div>
+</div>
+
+<!-- ==================== TOC ==================== -->
+<div>
+  <span class="eyebrow">Contents</span>
+  <h1>What is inside</h1>
+  <p class="lede">Read sections 1-4 before the demo. Use section 11 while presenting and section 12 when preparing for questions.</p>
+
+  <div class="toc toc-grid">
+    <div class="toc-item"><span class="n">1</span><span>What CloudDrop is</span></div>
+    <div class="toc-item"><span class="n">2</span><span>The 30-second explanation</span></div>
+    <div class="toc-item"><span class="n">3</span><span>How it works</span></div>
+    <div class="toc-item"><span class="n">4</span><span>The three important design choices</span></div>
+    <div class="toc-item"><span class="n">5</span><span>What we used</span></div>
+    <div class="toc-item"><span class="n">6</span><span>Code map</span></div>
+    <div class="toc-item"><span class="n">7</span><span>Data and API cheat sheet</span></div>
+    <div class="toc-item"><span class="n">8</span><span>Security in plain English</span></div>
+    <div class="toc-item"><span class="n">9</span><span>Limits, cost, and free tier</span></div>
+    <div class="toc-item"><span class="n">10</span><span>What we tested</span></div>
+    <div class="toc-item"><span class="n">11</span><span>Demo script</span></div>
+    <div class="toc-item"><span class="n">12</span><span>Questions Ms. Ishani Rana may ask</span></div>
+    <div class="toc-item"><span class="n">13</span><span>If the demo breaks</span></div>
+    <div class="toc-item"><span class="n">14</span><span>Limitations and future work</span></div>
+    <div class="toc-item"><span class="n">15</span><span>Who did what and current status</span></div>
+    <div class="toc-item"><span class="n">16</span><span>Mini glossary and commands</span></div>
+  </div>
+
+  <div class="box indigo" style="margin-top:16px;">
+    <span class="box-title">How to use this handbook</span>
+    <p><strong>Before the demo:</strong> read sections 1-4 and 11. <strong>While presenting:</strong> follow section 11 line by line. <strong>When preparing for questions:</strong> read section 12 aloud with a teammate. <strong>If something fails:</strong> open section 13 immediately.</p>
+  </div>
+
+  <div class="three-col" style="margin-top:12px;">
+    <div class="stat"><strong>2 MB</strong><span>max file size</span></div>
+    <div class="stat"><strong>60 s</strong><span>download URL lifetime</span></div>
+    <div class="stat"><strong>256-bit</strong><span>share token</span></div>
+  </div>
+</div>
+
+<!-- ==================== 1. WHAT IT IS ==================== -->
+<div class="section newpage">
+  <span class="eyebrow">Section 01</span>
+  <h1><span class="num">1.</span> What CloudDrop is</h1>
+  <p class="lede">CloudDrop is a private document-sharing app. The owner uploads a file, creates a link with an expiry, and can revoke that link whenever they want. The recipient opens the link without creating an account.</p>
+
+  <p>The file is stored in a private Amazon S3 bucket. The link opens a CloudDrop share page on CloudFront, not a raw S3 URL. When the recipient clicks <strong>Download file</strong>, a Lambda function checks DynamoDB again and only then issues a fresh S3 download URL that expires in 60 seconds. That is what makes expiry and revocation real.</p>
+
+  <p>Everything runs on managed AWS services. There is no EC2 instance, no container, and no always-on server to patch. We pay only when the app is used, and the project is designed to stay inside the free tier.</p>
+
+  <h2>What it does</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>For the owner</h3>
+      <ul>
+        <li>Sign in with an invite-only account</li>
+        <li>Upload PDF, PNG, JPG, WEBP, TXT, or DOCX</li>
+        <li>See file list, size, date, and status</li>
+        <li>Download or delete their own files</li>
+        <li>Create a link that expires in 5 minutes to 7 days</li>
+        <li>Copy an existing active link again</li>
+        <li>Revoke a link instantly</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>For the recipient</h3>
+      <ul>
+        <li>No AWS account and no CloudDrop account</li>
+        <li>Open a branded share page</li>
+        <li>See file name, size, and remaining time</li>
+        <li>Preview images, PDFs, and text files</li>
+        <li>Download with one click</li>
+        <li>See a clear error if the link expired, was revoked, or hit its download cap</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>At a glance</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:27%">Item</th><th>Value</th></tr>
+      <tr><td>Project</td><td>CloudDrop - Serverless Document Sharing Platform</td></tr>
+      <tr><td>Team</td><td>Priyam Goel (1024030691), Ariha (1024030734), Dev Kapla (1024030888)</td></tr>
+      <tr><td>Instructor</td><td>Ms. Ishani Rana</td></tr>
+      <tr><td>Lab</td><td>Friday 1:50 PM</td></tr>
+      <tr><td>AWS region</td><td><code>ap-south-1</code> (Mumbai)</td></tr>
+      <tr><td>CloudFormation stack</td><td><code>clouddrop</code></td></tr>
+      <tr><td>Frontend</td><td><code>https://d13wnhzzpv7mpv.cloudfront.net</code></td></tr>
+      <tr><td>API</td><td><code>https://8051j2i736.execute-api.ap-south-1.amazonaws.com/prod</code></td></tr>
+      <tr><td>Deployment date</td><td>2 November 2026</td></tr>
+      <tr><td>Status</td><td>Deployed; upload, share, preview, anonymous download, revoke, expiry, and user isolation tested</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What it looks like</h2>
+  <div class="screens">
+    <div class="shot"><img src="screenshots/landing.png" alt="CloudDrop landing page"><div class="cap">Landing and sign-in page. Accounts are invite-only; there is no public sign-up.</div></div>
+    <div class="shot"><img src="screenshots/dashboard.png" alt="CloudDrop dashboard"><div class="cap">Owner workspace: upload panel, storage usage, active-link count, and the file table.</div></div>
+    <div class="shot"><img src="screenshots/share-page.png" alt="CloudDrop share page"><div class="cap">Recipient share page. It shows the file details, preview, and the Download button.</div></div>
+  </div>
+
+  <div class="box amber">
+    <span class="box-title">Important scope note</span>
+    <p>CloudDrop is not a Google Drive clone. It deliberately has no folders, no collaboration, no version history, and no public sign-up. The point is a controlled handoff: one file, one link, one expiry, one revoke button.</p>
+  </div>
+</div>
+
+<!-- ==================== 2. 30-SECOND EXPLANATION ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 02</span>
+  <h1><span class="num">2.</span> The 30-second explanation</h1>
+  <p class="lede">If someone asks "what did you build?", use this. Do not start with the service list. Start with the problem, then the trick that makes it work.</p>
+
+  <div class="box indigo">
+    <span class="box-title">Say this</span>
+    <p><strong>"CloudDrop is a serverless document-sharing app on AWS. An owner uploads a file to private S3 storage, creates a time-limited link, and can revoke it at any time. The recipient does not need an account. The link opens a CloudFront share page backed by Lambda, which checks DynamoDB on every open and only then issues a 60-second download URL. We use Cognito, API Gateway, Lambda, DynamoDB, S3, and CloudFront. There is no EC2 and no always-on server."</strong></p>
+  </div>
+
+  <h2>Five points to remember</h2>
+  <ol>
+    <li><strong>Private by default.</strong> The S3 bucket blocks all public access. A raw object URL returns 403.</li>
+    <li><strong>Direct upload.</strong> The browser uploads straight to S3 using a pre-signed POST. File bytes never pass through Lambda.</li>
+    <li><strong>The share link is not a raw S3 URL.</strong> It is a CloudFront page at <code>/s/{token}</code> that asks Lambda for permission every time.</li>
+    <li><strong>Revocation is real.</strong> Each open and each download checks DynamoDB for expiry, revocation, download count, and file status.</li>
+    <li><strong>The final download URL lives for 60 seconds.</strong> It is generated only after the checks pass.</li>
+  </ol>
+
+  <h2>If she asks "why should we care?"</h2>
+  <p>Because normal file sharing has two problems: the recipient usually needs an account, and a shared link usually lives forever. CloudDrop keeps the recipient login-free but gives the owner a clock and an off switch. The security checks happen on the server, not in the browser.</p>
+
+  <div class="two-col">
+    <div class="box green">
+      <span class="box-title">Good phrases</span>
+      <ul>
+        <li>"No servers to manage."</li>
+        <li>"Private bucket, signed requests."</li>
+        <li>"The link is a page, not the file."</li>
+        <li>"Every download is checked server-side."</li>
+        <li>"Expiry and revocation are enforced in DynamoDB."</li>
+      </ul>
+    </div>
+    <div class="box red">
+      <span class="box-title">Don't say</span>
+      <ul>
+        <li>"A pre-signed URL can be revoked." It cannot.</li>
+        <li>"The file goes through Lambda." It does not.</li>
+        <li>"The bucket is public but the link is secret." It is not.</li>
+        <li>"It is guaranteed to cost $0.00." On the old account, S3 and API Gateway are metered.</li>
+        <li>"We store only the hash." We also store the raw token so the owner can re-copy an active link.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 3. HOW IT WORKS ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 03</span>
+  <h1><span class="num">3.</span> How it works</h1>
+  <p class="lede">There are two separate user paths: the owner path (sign in, upload, share, revoke) and the recipient path (open link, preview, download). Both meet at DynamoDB and S3.</p>
+
+  <svg viewBox="0 0 1000 560" width="100%" role="img" aria-label="CloudDrop architecture diagram" style="margin:4px 0 8px;">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#4f46e5"></path>
+      </marker>
+      <marker id="arrowDash" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c83a8"></path>
+      </marker>
+    </defs>
+
+    <rect x="20" y="35" width="160" height="70" rx="10" fill="#eef0ff" stroke="#4f46e5" stroke-width="1.5"></rect>
+    <text x="100" y="62" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#312e81">Owner browser</text>
+    <text x="100" y="82" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#5b6178">React SPA + Cognito session</text>
+
+    <rect x="240" y="35" width="150" height="60" rx="10" fill="#fff7e7" stroke="#d97706" stroke-width="1.4"></rect>
+    <text x="315" y="60" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#92400e">Cognito</text>
+    <text x="315" y="79" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#6b4b1f">invite-only user pool</text>
+
+    <rect x="450" y="150" width="180" height="76" rx="10" fill="#eef0ff" stroke="#4f46e5" stroke-width="1.5"></rect>
+    <text x="540" y="177" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#312e81">API Gateway</text>
+    <text x="540" y="195" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#5b6178">HTTP API + JWT authorizer</text>
+    <text x="540" y="212" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#5b6178">CORS + throttling</text>
+
+    <rect x="700" y="30" width="135" height="62" rx="10" fill="#e9f8f1" stroke="#047857" stroke-width="1.4"></rect>
+    <text x="767" y="55" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#065f46">Lambda: files</text>
+    <text x="767" y="74" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#3f5f54">upload, list, delete</text>
+
+    <rect x="700" y="112" width="135" height="62" rx="10" fill="#e9f8f1" stroke="#047857" stroke-width="1.4"></rect>
+    <text x="767" y="137" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#065f46">Lambda: shares</text>
+    <text x="767" y="156" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#3f5f54">create, list, revoke</text>
+
+    <rect x="700" y="350" width="135" height="62" rx="10" fill="#e9f8f1" stroke="#047857" stroke-width="1.4"></rect>
+    <text x="767" y="375" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#065f46">Lambda: public</text>
+    <text x="767" y="394" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#3f5f54">validate + download</text>
+
+    <rect x="875" y="115" width="110" height="82" rx="10" fill="#f4f6fb" stroke="#475569" stroke-width="1.4"></rect>
+    <text x="930" y="146" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1f2937">DynamoDB</text>
+    <text x="930" y="165" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#5b6178">file + share</text>
+    <text x="930" y="181" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#5b6178">metadata</text>
+
+    <rect x="875" y="345" width="110" height="72" rx="10" fill="#f4f6fb" stroke="#475569" stroke-width="1.4"></rect>
+    <text x="930" y="374" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1f2937">S3</text>
+    <text x="930" y="393" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#5b6178">private file</text>
+    <text x="930" y="408" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" fill="#5b6178">bucket</text>
+
+    <rect x="20" y="395" width="160" height="70" rx="10" fill="#eef0ff" stroke="#4f46e5" stroke-width="1.5"></rect>
+    <text x="100" y="422" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="#312e81">Recipient</text>
+    <text x="100" y="442" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#5b6178">no sign-in</text>
+
+    <rect x="240" y="395" width="150" height="65" rx="10" fill="#eef0ff" stroke="#4f46e5" stroke-width="1.5"></rect>
+    <text x="315" y="420" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#312e81">CloudFront</text>
+    <text x="315" y="439" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.5" fill="#5b6178">share page /s/token</text>
+
+    <line x1="180" y1="65" x2="238" y2="65" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow)"></line>
+    <text x="209" y="58" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#4f46e5">sign in</text>
+
+    <path d="M 180 88 C 300 120, 380 160, 448 180" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow)"></path>
+    <text x="306" y="131" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#4f46e5">API calls + Bearer ID token</text>
+
+    <path d="M 315 95 C 330 120, 390 135, 448 165" fill="none" stroke="#d97706" stroke-width="1.4" marker-end="url(#arrow)"></path>
+    <text x="368" y="120" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#92400e">JWT check</text>
+
+    <path d="M 630 165 C 660 140, 675 90, 698 66" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow)"></path>
+    <path d="M 630 180 C 660 175, 675 150, 698 140" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow)"></path>
+    <path d="M 630 205 C 665 260, 680 350, 698 375" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow)"></path>
+
+    <path d="M 835 62 C 860 85, 870 105, 884 122" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow)"></path>
+    <path d="M 835 143 C 850 145, 860 150, 873 153" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow)"></path>
+    <path d="M 835 380 C 860 340, 870 250, 883 200" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow)"></path>
+    <text x="852" y="103" font-family="Segoe UI, Arial" font-size="9.5" fill="#4f46e5">metadata</text>
+    <text x="843" y="320" font-family="Segoe UI, Arial" font-size="9.5" fill="#4f46e5">validate</text>
+
+    <path d="M 835 73 C 860 160, 870 280, 883 345" fill="none" stroke="#7c83a8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDash)"></path>
+    <text x="846" y="250" font-family="Segoe UI, Arial" font-size="9.5" fill="#5b6178">pre-signed POST</text>
+
+    <path d="M 180 105 C 300 240, 520 380, 873 380" fill="none" stroke="#7c83a8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDash)"></path>
+    <text x="430" y="285" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#5b6178">browser uploads directly to S3</text>
+
+    <line x1="180" y1="430" x2="238" y2="430" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow)"></line>
+    <text x="208" y="423" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#4f46e5">open</text>
+
+    <path d="M 390 420 C 430 380, 450 280, 470 228" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#arrow)"></path>
+    <text x="414" y="330" font-family="Segoe UI, Arial" font-size="9.5" fill="#4f46e5">public API</text>
+
+    <path d="M 835 400 C 860 395, 870 390, 883 385" fill="none" stroke="#4f46e5" stroke-width="1.4" marker-end="url(#arrow)"></path>
+    <text x="842" y="420" font-family="Segoe UI, Arial" font-size="9.5" fill="#4f46e5">60s URL</text>
+
+    <path d="M 875 405 C 700 470, 350 470, 182 440" fill="none" stroke="#7c83a8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDash)"></path>
+    <text x="560" y="490" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.5" fill="#5b6178">download from S3</text>
+
+    <text x="20" y="530" font-family="Segoe UI, Arial" font-size="9.5" fill="#5b6178">Solid lines = API / validation path. Dashed lines = direct browser-to-S3 upload or S3 download.</text>
+  </svg>
+
+  <h2>Who does what</h2>
+  <table>
+    <thead><tr><th style="width:23%">Service</th><th>Job in CloudDrop</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cognito</strong></td><td>Stores invite-only accounts. Handles email + password sign-in and issues the ID token the frontend sends to the API.</td></tr>
+      <tr><td><strong>API Gateway</strong></td><td>HTTP API that routes requests. The Cognito JWT authorizer rejects missing or invalid tokens before a Lambda runs. Also handles CORS and throttling.</td></tr>
+      <tr><td><strong>Lambda: files</strong></td><td>Creates the upload record and pre-signed POST; completes uploads with a <code>HeadObject</code> check; lists, downloads, and deletes the owner's files.</td></tr>
+      <tr><td><strong>Lambda: shares</strong></td><td>Creates share links, lists links for a file, and revokes a link after checking ownership.</td></tr>
+      <tr><td><strong>Lambda: public</strong></td><td>Validates a share token and returns file metadata, a preview URL, or a fresh 60-second download URL. No login required.</td></tr>
+      <tr><td><strong>DynamoDB</strong></td><td>Single table for file metadata and share records. Four GSIs support listing by owner, resolving a token, listing links per file, and counting active links per account.</td></tr>
+      <tr><td><strong>S3: files</strong></td><td>Private bucket for uploaded files. Public access fully blocked. Files are stored under <code>uploads/&lt;ownerSub&gt;/&lt;fileId&gt;/&lt;safeName&gt;</code>.</td></tr>
+      <tr><td><strong>S3: frontend</strong></td><td>Private bucket for the built React app. Served only through CloudFront using Origin Access Control.</td></tr>
+      <tr><td><strong>CloudFront</strong></td><td>HTTPS hosting for the React app and the <code>/s/{token}</code> share page. SPA fallback sends unknown routes to <code>index.html</code>.</td></tr>
+      <tr><td><strong>CloudWatch</strong></td><td>Lambda logs with short retention (7-14 days). Useful for showing that requests are actually reaching the backend.</td></tr>
+      <tr><td><strong>IAM</strong></td><td>One role per Lambda with only the DynamoDB and S3 actions that function needs.</td></tr>
+      <tr><td><strong>AWS Budgets</strong></td><td>A $0.01 email alert. It is an alert, not a hard spending cap.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Flow 1 - upload</h2>
+  <div class="flow">
+    <span class="step">Browser checks size/type</span><span class="arrow">→</span>
+    <span class="step">POST /files with JWT</span><span class="arrow">→</span>
+    <span class="step">Lambda creates PENDING record</span><span class="arrow">→</span>
+    <span class="step">Returns pre-signed POST</span><span class="arrow">→</span>
+    <span class="step">Browser uploads direct to S3</span><span class="arrow">→</span>
+    <span class="step">POST /files/{id}/complete</span><span class="arrow">→</span>
+    <span class="step">HeadObject + READY</span>
+  </div>
+  <ol>
+    <li>The browser checks the extension and the 2 MB limit before doing anything.</li>
+    <li><code>POST /files</code> goes to API Gateway with the Cognito ID token. The JWT authorizer validates it, then the <code>files</code> Lambda runs.</li>
+    <li>The Lambda validates the name, size, and content type; checks the user's stored bytes; writes a <code>PENDING</code> file item; and returns a pre-signed POST valid for 5 minutes.</li>
+    <li>The browser uploads the file directly to the private S3 bucket using that POST. The file never passes through Lambda.</li>
+    <li>The browser calls <code>POST /files/{fileId}/complete</code>.</li>
+    <li>The Lambda calls <code>HeadObject</code> on S3, checks the real size and content type, and marks the item <code>READY</code>. If the object is missing or invalid, it rejects the upload and deletes the object if needed.</li>
+  </ol>
+
+  <h2>Flow 2 - create a share link</h2>
+  <div class="flow">
+    <span class="step">POST /files/{id}/shares</span><span class="arrow">→</span>
+    <span class="step">Owner + READY check</span><span class="arrow">→</span>
+    <span class="step">Active-link cap</span><span class="arrow">→</span>
+    <span class="step">Generate 256-bit token</span><span class="arrow">→</span>
+    <span class="step">Store hash + raw token</span><span class="arrow">→</span>
+    <span class="step">Return /s/{token}</span>
+  </div>
+  <p>The Lambda checks that the file belongs to the signed-in owner and is <code>READY</code>. It counts the owner's active links and rejects the request if there are already 5. It then generates 32 random bytes, encodes them as a 43-character URL-safe token, stores a SHA-256 hash for lookup plus the raw token for the owner, and returns the share URL. The URL points at the CloudFront frontend, not at S3.</p>
+
+  <h2>Flow 3 - recipient opens and downloads</h2>
+  <div class="flow">
+    <span class="step">Open /s/{token}</span><span class="arrow">→</span>
+    <span class="step">CloudFront serves React page</span><span class="arrow">→</span>
+    <span class="step">GET /public/shares/{token}</span><span class="arrow">→</span>
+    <span class="step">Validate token, expiry, revoke, count</span><span class="arrow">→</span>
+    <span class="step">File info + 5-min preview URL</span><span class="arrow">→</span>
+    <span class="step">Click Download</span><span class="arrow">→</span>
+    <span class="step">GET .../download</span><span class="arrow">→</span>
+    <span class="step">60-second S3 URL</span>
+  </div>
+  <p>The share page is a normal React route. It calls the public metadata endpoint. The Lambda hashes the token, looks it up in the <code>TokenIndex</code>, and checks: token format, share exists, not revoked, not expired, download count under the cap, and the file is still <code>READY</code>. If everything passes, it returns the file name, size, expiry, and a 5-minute preview URL. When the recipient clicks Download, the Lambda repeats the checks, atomically increments the download counter, and returns a 60-second S3 URL.</p>
+
+  <h2>Flow 4 - revoke and expiry</h2>
+  <ul>
+    <li><strong>Revoke:</strong> the owner calls <code>DELETE /shares/{shareId}</code>. The Lambda verifies ownership and sets <code>revoked = true</code>. The next public request sees that flag and returns <strong>410 link_revoked</strong>.</li>
+    <li><strong>Expiry:</strong> the public Lambda compares <code>expiresAt</code> with the current server time on every request. An expired link returns <strong>410 link_expired</strong>.</li>
+    <li><strong>TTL is cleanup, not security.</strong> DynamoDB TTL can lag by up to 48 hours, so the code never relies on TTL alone.</li>
+  </ul>
+
+  <h2>What the recipient sees in each case</h2>
+  <table>
+    <thead><tr><th style="width:30%">Situation</th><th>Response</th><th>Page message</th></tr></thead>
+    <tbody>
+      <tr><td>Malformed or unknown token</td><td>404 <code>link_not_found</code></td><td>"This link isn't valid"</td></tr>
+      <tr><td>Link revoked</td><td>410 <code>link_revoked</code></td><td>"This link was revoked"</td></tr>
+      <tr><td>Link expired</td><td>410 <code>link_expired</code></td><td>"This link has expired"</td></tr>
+      <tr><td>50-download cap reached</td><td>410 <code>download_limit_reached</code></td><td>"This link has reached its download limit"</td></tr>
+      <tr><td>File deleted or not READY</td><td>410 <code>file_unavailable</code></td><td>"This file is no longer available"</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 4. DESIGN CHOICES ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 04</span>
+  <h1><span class="num">4.</span> The three important design choices</h1>
+  <p class="lede">These are the answers that make the project sound like engineering instead of a service list. Learn these three properly.</p>
+
+  <h2>1. Files upload directly to S3, not through Lambda</h2>
+  <p>API Gateway and Lambda have payload limits. Lambda synchronous payloads are capped at 6 MB, and proxying file bytes through Lambda costs money and adds latency. The browser asks Lambda for a pre-signed POST, then uploads directly to the private bucket. The file bytes never touch Lambda.</p>
+  <div class="box green">
+    <span class="box-title">Why it matters</span>
+    <p>It avoids the payload limit, reduces cost, keeps the upload fast, and lets the frontend show real upload progress with <code>XMLHttpRequest</code>.</p>
+  </div>
+
+  <h2>2. A raw pre-signed URL cannot be revoked</h2>
+  <p>Once S3 hands out a pre-signed URL, S3 will honour it until it expires. S3 does not ask DynamoDB whether the link was revoked. So the original proposal's idea of "generate a pre-signed URL and have the download Lambda check DynamoDB" only works if the share link points at Lambda, not directly at S3.</p>
+  <p>Our solution: the share link is a CloudFront page at <code>/s/{token}</code>. The page asks a public Lambda for metadata and a preview URL. When the recipient clicks <strong>Download</strong>, the Lambda checks DynamoDB again and returns a fresh <strong>60-second</strong> pre-signed S3 URL. That is what makes revocation and expiry real.</p>
+
+  <h2>3. The share link is a page, not a redirect</h2>
+  <p>The recipient gets a branded page with the file name, size, remaining time, preview, and a proper error state. If the link is expired or revoked, they see a human message instead of raw JSON. The legacy API route <code>/s/{token}</code> still does a direct 302 redirect for compatibility, but the product flow uses the CloudFront page.</p>
+
+  <h2>What changed from the original proposal</h2>
+  <table>
+    <thead><tr><th style="width:30%">Original proposal</th><th style="width:30%">Problem</th><th>What we built</th></tr></thead>
+    <tbody>
+      <tr><td>Lambda generates a pre-signed S3 URL; the download Lambda checks DynamoDB before serving.</td><td>A raw S3 URL cannot be revoked. S3 never consults DynamoDB.</td><td>Share link opens a CloudFront page; Lambda validates DynamoDB and issues a fresh 60-second URL at download time.</td></tr>
+      <tr><td>Upload file through the backend.</td><td>Lambda synchronous payload limit is 6 MB; proxying bytes is slow and costs money.</td><td>Browser uploads directly to S3 with a pre-signed POST. Lambda only creates metadata and verifies the object afterwards.</td></tr>
+      <tr><td>Fixed 1-hour expiry.</td><td>Too rigid for a demo and for real use.</td><td>Expiry presets from 5 minutes to 7 days, validated server-side.</td></tr>
+      <tr><td>Five core services.</td><td>Needed hosting and operations too.</td><td>Added CloudFront + OAC for hosting, CloudWatch for logs, IAM roles, and a budget alert.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box amber">
+    <span class="box-title">If she asks "what was the hardest part?"</span>
+    <p>Understanding that a pre-signed URL is a signed request, not a revocable permission. The fix changed the whole share-link design: a page in front of Lambda, and a very short-lived URL generated only after the database check.</p>
+  </div>
+</div>
+
+<!-- ==================== 5. WHAT WE USED ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 05</span>
+  <h1><span class="num">5.</span> What we used</h1>
+  <p class="lede">A short inventory. If she asks "what is this built with?", this is the page to glance at.</p>
+
+  <h2>AWS services</h2>
+  <table>
+    <thead><tr><th style="width:20%">Service</th><th>Configuration in our stack</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cognito</strong></td><td>User pool with email sign-in. <code>AllowAdminCreateUserOnly: true</code>, so sign-up is disabled. Password policy: 8+ characters, upper, lower, number. No client secret. ID token valid for 1 hour, refresh token 30 days. SRP and password auth enabled.</td></tr>
+      <tr><td><strong>API Gateway</strong></td><td>HTTP API (not REST API, because HTTP APIs are cheaper). Cognito JWT authorizer. CORS allow-list for the CloudFront domain and localhost. Throttle: 10 requests/second, burst 20.</td></tr>
+      <tr><td><strong>Lambda</strong></td><td>3 functions: <code>files</code>, <code>shares</code>, <code>public-download</code>. Node.js 22, arm64, 256 MB, 10-second timeout. Bundled with esbuild into CommonJS files.</td></tr>
+      <tr><td><strong>DynamoDB</strong></td><td>Single table, provisioned 5 RCU / 5 WCU. Four GSIs, each also 5/5. TTL on the <code>ttl</code> attribute. Server-side encryption enabled.</td></tr>
+      <tr><td><strong>S3: files</strong></td><td>Private bucket, Block Public Access on, SSE-S3 encryption, bucket owner enforced, CORS for the frontend, lifecycle rule to abort incomplete multipart uploads, TLS-only bucket policy.</td></tr>
+      <tr><td><strong>S3: frontend</strong></td><td>Private bucket. No public access. Read only through CloudFront using Origin Access Control.</td></tr>
+      <tr><td><strong>CloudFront</strong></td><td>Distribution with OAC to the frontend bucket. HTTPS redirect, SPA fallback (403/404 → <code>index.html</code>), separate cache behavior for <code>/assets/*</code>.</td></tr>
+      <tr><td><strong>CloudWatch</strong></td><td>Lambda log groups; keep retention short (7-14 days). No tokens or file contents should be logged.</td></tr>
+      <tr><td><strong>IAM</strong></td><td>Per-function roles. The files function gets the file bucket prefix and table/index permissions; the shares function only gets table/index permissions; the public function gets read/update on the table and get on the bucket.</td></tr>
+      <tr><td><strong>AWS Budgets</strong></td><td>$0.01 email alert. Monitoring is free; it is an alert, not a hard stop.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Languages and libraries</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Frontend</h3>
+      <ul>
+        <li>React 18 + TypeScript</li>
+        <li>Vite 5 for dev server and build</li>
+        <li>AWS Amplify v6 Auth for Cognito sign-in and session handling</li>
+        <li>Plain CSS (no UI framework)</li>
+        <li><code>XMLHttpRequest</code> for upload progress (fetch does not expose upload progress)</li>
+        <li><code>fetch</code> for API calls</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Backend</h3>
+      <ul>
+        <li>Node.js 22 + TypeScript</li>
+        <li>AWS SDK v3: S3, DynamoDB, presigned POST, request presigner</li>
+        <li>esbuild for bundling</li>
+        <li>Vitest for unit tests</li>
+        <li>AWS SAM / CloudFormation for infrastructure</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Tools</h2>
+  <p>AWS CLI v2, AWS SAM CLI, Git, Node.js 22+, npm, and a browser with two profiles or an incognito window for the recipient test. The deployment script uses <code>aws cloudformation describe-stacks</code>, <code>aws s3 sync</code>, and <code>aws cloudfront create-invalidation</code>.</p>
+
+  <h2>Where the settings live</h2>
+  <table>
+    <thead><tr><th style="width:34%">File</th><th>Contains</th></tr></thead>
+    <tbody>
+      <tr><td><code>template.yaml</code></td><td>All AWS resources, environment variables, IAM policies, API routes, outputs.</td></tr>
+      <tr><td><code>samconfig.toml</code></td><td>Stack name, region, capabilities, parameter overrides.</td></tr>
+      <tr><td><code>frontend/.env.local</code></td><td>Local API URL, Cognito user pool ID, and app client ID.</td></tr>
+      <tr><td><code>frontend/vite.config.ts</code></td><td>Dev server port 5173 and build output directory.</td></tr>
+      <tr><td><code>scripts/*.mjs</code></td><td>Stack output lookup, demo user creation, frontend build/upload/invalidation.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 6. CODE MAP ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 06</span>
+  <h1><span class="num">6.</span> Code map</h1>
+  <p class="lede">When she says "show me where this is implemented", use this page. The code is deliberately split into three handlers and small library modules.</p>
+
+  <h2>Repository layout</h2>
+  <pre><code>lab_project/
+├─ template.yaml              # SAM: Cognito, S3, CloudFront, DynamoDB, Lambda, API
+├─ samconfig.toml             # deploy settings
+├─ README.md                  # setup, deploy, demo, troubleshooting
+├─ PLAN.md                    # design and delivery plan
+├─ backend/
+│  ├─ src/handlers/
+│  │  ├─ files.ts             # upload, complete, list, download, delete
+│  │  ├─ shares.ts            # create, list, revoke share links
+│  │  └─ public-download.ts   # public metadata, preview, download URL
+│  ├─ src/lib/
+│  │  ├─ auth.ts              # read Cognito claims from the event
+│  │  ├─ config.ts            # environment variables and limits
+│  │  ├─ db.ts                # DynamoDB document client
+│  │  ├─ files-repo.ts        # file records and queries
+│  │  ├─ shares-repo.ts       # share records, token lookup, revoke, download cap
+│  │  ├─ s3.ts                # S3 client and bucket name
+│  │  ├─ tokens.ts            # 256-bit token + SHA-256 hash
+│  │  ├─ validation.ts        # name, size, type, expiry rules
+│  │  └─ http.ts              # JSON responses and HttpError
+│  ├─ tests/                  # Vitest unit tests
+│  └─ build.mjs               # esbuild bundle
+├─ frontend/
+│  ├─ src/
+│  │  ├─ App.tsx              # session + dashboard state
+│  │  ├─ main.tsx             # route: /s/{token} or normal app
+│  │  ├─ api.ts               # authenticated API client + S3 upload
+│  │  ├─ auth.ts              # Amplify configuration and sign-in helpers
+│  │  ├─ public-api.ts        # unauthenticated share endpoints
+│  │  ├─ types.ts             # shared frontend types
+│  │  ├─ styles.css           # all styling
+│  │  └─ components/
+│  │     ├─ AuthScreen.tsx    # landing + sign-in
+│  │     ├─ Dashboard.tsx     # upload panel, file table, actions
+│  │     ├─ ShareDialog.tsx   # expiry picker, link list, revoke
+│  │     └─ SharePage.tsx     # recipient preview + download
+│  └─ package.json
+├─ scripts/
+│  ├─ seed-users.mjs          # create Cognito demo users
+│  ├─ deploy-frontend.mjs     # build, upload, CloudFront invalidation
+│  └─ lib.mjs                 # shared AWS CLI helpers
+└─ docs/
+   └─ screenshots/            # landing, dashboard, share page</code></pre>
+
+  <h2>"Show me where..." table</h2>
+  <table>
+    <thead><tr><th style="width:37%">If she asks about...</th><th>Open this</th></tr></thead>
+    <tbody>
+      <tr><td>JWT validation</td><td>API Gateway authorizer in <code>template.yaml</code>; claims read in <code>backend/src/lib/auth.ts</code></td></tr>
+      <tr><td>Token generation and hashing</td><td><code>backend/src/lib/tokens.ts</code></td></tr>
+      <tr><td>Pre-signed upload</td><td><code>createUpload()</code> in <code>backend/src/handlers/files.ts</code></td></tr>
+      <tr><td>Upload verification</td><td><code>completeUpload()</code> in <code>files.ts</code> (calls <code>HeadObject</code>)</td></tr>
+      <tr><td>File size and type rules</td><td><code>backend/src/lib/validation.ts</code></td></tr>
+      <tr><td>Share creation and active-link cap</td><td><code>createShare()</code> in <code>backend/src/handlers/shares.ts</code></td></tr>
+      <tr><td>Revocation</td><td><code>revoke()</code> in <code>shares.ts</code> and <code>revokeShare()</code> in <code>shares-repo.ts</code></td></tr>
+      <tr><td>Public link validation</td><td><code>loadValidShare()</code> in <code>backend/src/handlers/public-download.ts</code></td></tr>
+      <tr><td>Download counter and 50 cap</td><td><code>claimDownload()</code> in <code>backend/src/lib/shares-repo.ts</code></td></tr>
+      <tr><td>Data keys and GSIs</td><td><code>files-repo.ts</code>, <code>shares-repo.ts</code>, and <code>template.yaml</code></td></tr>
+      <tr><td>Frontend upload progress</td><td><code>uploadToS3()</code> in <code>frontend/src/api.ts</code> and <code>handleUpload()</code> in <code>App.tsx</code></td></tr>
+      <tr><td>Recipient page</td><td><code>frontend/src/main.tsx</code> (route) and <code>components/SharePage.tsx</code></td></tr>
+      <tr><td>Infrastructure</td><td><code>template.yaml</code></td></tr>
+      <tr><td>Deploying the frontend</td><td><code>scripts/deploy-frontend.mjs</code></td></tr>
+      <tr><td>Creating demo users</td><td><code>scripts/seed-users.mjs</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box indigo">
+    <span class="box-title">How the backend routing works</span>
+    <p>API Gateway maps different methods and paths to the same Lambda. Each handler reads <code>event.requestContext.http.method</code>, <code>event.rawPath</code>, and <code>event.pathParameters</code>, then calls the right internal function. This keeps the number of Lambda functions small while still giving each area a separate IAM role.</p>
+  </div>
+</div>
+
+<!-- ==================== 7. DATA AND API ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 07</span>
+  <h1><span class="num">7.</span> Data and API cheat sheet</h1>
+  <p class="lede">One DynamoDB table, four GSIs, and eleven API routes. These numbers come up often.</p>
+
+  <h2>DynamoDB: one table, two kinds of items</h2>
+  <table>
+    <thead><tr><th style="width:20%">Item</th><th>Keys and important attributes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>File</strong></td><td><code>PK = FILE#&lt;fileId&gt;</code>, <code>SK = META</code>. Also <code>GSI1PK = OWNER#&lt;ownerSub&gt;</code>, <code>GSI1SK = FILE#&lt;createdAt&gt;#&lt;fileId&gt;</code>. Attributes: <code>name</code>, <code>size</code>, <code>contentType</code>, <code>s3Key</code>, <code>status</code> (PENDING/READY/REJECTED), <code>createdAt</code>, <code>ownerSub</code>.</td></tr>
+      <tr><td><strong>Share</strong></td><td><code>PK = SHARE#&lt;shareId&gt;</code>, <code>SK = META</code>. Also <code>tokenHash</code>, <code>token</code>, <code>fileId</code>, <code>ownerSub</code>, <code>expiresAt</code>, <code>revoked</code>, <code>downloadCount</code>, <code>maxDownloads</code>, <code>ttl</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The four GSIs in plain English</h2>
+  <table>
+    <thead><tr><th style="width:24%">Index</th><th>Question it answers</th></tr></thead>
+    <tbody>
+      <tr><td><strong>OwnerIndex</strong></td><td>"Show me all files owned by this user, newest first." Keyed by <code>OWNER#&lt;sub&gt;</code>.</td></tr>
+      <tr><td><strong>TokenIndex</strong></td><td>"Which share belongs to this token hash?" Keyed by <code>TOKEN#&lt;sha256&gt;</code>. Used by the public endpoint.</td></tr>
+      <tr><td><strong>FileSharesIndex</strong></td><td>"List all links created for this file." Keyed by <code>FILE#&lt;fileId&gt;</code>. Used by the share dialog and delete flow.</td></tr>
+      <tr><td><strong>OwnerSharesIndex</strong></td><td>"How many links does this account have?" Keyed by <code>OWNER#&lt;sub&gt;</code>. Used to enforce the 5-active-link cap.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box amber">
+    <span class="box-title">Why store both the token hash and the raw token?</span>
+    <p>The hash is used for lookup, so a database leak does not hand out live links. The raw token is stored privately so the authenticated owner can copy an active link again from the share dialog. It is returned only to the owner and only while the link is active. This is a deliberate trade-off; a stricter design would never store the raw token and would only show the link once at creation.</p>
+  </div>
+
+  <h2>API routes</h2>
+  <table>
+    <thead><tr><th style="width:9%">Method</th><th style="width:39%">Path</th><th style="width:11%">Auth</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>POST</td><td><code>/files</code></td><td>JWT</td><td>Create file metadata and return a pre-signed POST</td></tr>
+      <tr><td>POST</td><td><code>/files/{fileId}/complete</code></td><td>JWT</td><td>Verify the S3 object and mark the file READY</td></tr>
+      <tr><td>GET</td><td><code>/files</code></td><td>JWT</td><td>List the owner's files and usage</td></tr>
+      <tr><td>GET</td><td><code>/files/{fileId}/download</code></td><td>JWT</td><td>Owner download URL (5 minutes)</td></tr>
+      <tr><td>DELETE</td><td><code>/files/{fileId}</code></td><td>JWT</td><td>Delete file, its shares, and the S3 object</td></tr>
+      <tr><td>POST</td><td><code>/files/{fileId}/shares</code></td><td>JWT</td><td>Create a share link</td></tr>
+      <tr><td>GET</td><td><code>/files/{fileId}/shares</code></td><td>JWT</td><td>List links and status for a file</td></tr>
+      <tr><td>DELETE</td><td><code>/shares/{shareId}</code></td><td>JWT</td><td>Revoke a link</td></tr>
+      <tr><td>GET</td><td><code>/public/shares/{token}</code></td><td>Public</td><td>File info, expiry, and preview URL</td></tr>
+      <tr><td>GET</td><td><code>/public/shares/{token}/download</code></td><td>Public</td><td>Fresh 60-second download URL</td></tr>
+      <tr><td>GET</td><td><code>/s/{token}</code></td><td>Public</td><td>Legacy direct 302 redirect to S3</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Error codes</h2>
+  <table>
+    <thead><tr><th style="width:12%">Code</th><th>Meaning in CloudDrop</th></tr></thead>
+    <tbody>
+      <tr><td><strong>400</strong></td><td>Invalid body, unsupported type, size out of range, bad expiry, bad token format.</td></tr>
+      <tr><td><strong>401</strong></td><td>Missing or invalid JWT. API Gateway usually returns this before Lambda runs.</td></tr>
+      <tr><td><strong>404</strong></td><td>File or share not found, or the file belongs to someone else. We use 404 instead of 403 to avoid ID enumeration.</td></tr>
+      <tr><td><strong>409</strong></td><td>File not READY, upload missing, storage cap reached, or 5 active links already.</td></tr>
+      <tr><td><strong>410</strong></td><td>Link expired, revoked, download cap reached, or file deleted/unavailable.</td></tr>
+      <tr><td><strong>429</strong></td><td>API Gateway throttling (10 requests/second, burst 20).</td></tr>
+      <tr><td><strong>500</strong></td><td>Unexpected server error. The response is generic; details go to CloudWatch.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Example: create share response</h2>
+  <pre><code>POST /files/&lt;fileId&gt;/shares
+{ "expiresInSeconds": 3600 }
+
+200 OK
+{
+  "shareId": "8a71...",
+  "url": "https://d13wnhzzpv7mpv.cloudfront.net/s/9f2c...",
+  "expiresAt": "2026-11-06T15:30:00Z",
+  "expiresInSeconds": 3600
+}</code></pre>
+</div>
+
+<!-- ==================== 8. SECURITY ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 08</span>
+  <h1><span class="num">8.</span> Security in plain English</h1>
+  <p class="lede">Each bullet is a real control in the code or template. If she asks "how is this secure?", pick three and explain them properly.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Identity and access</h3>
+      <ul>
+        <li><strong>Invite-only accounts.</strong> Cognito has <code>AllowAdminCreateUserOnly: true</code>. There is no public sign-up.</li>
+        <li><strong>JWT authorizer.</strong> API Gateway validates the Cognito ID token before the Lambda runs. The Lambda also reads <code>sub</code> from the claims and rejects requests without it.</li>
+        <li><strong>Owner checks.</strong> Every file and share operation compares <code>ownerSub</code> with the signed-in user. A non-owned file ID returns 404, not 403, so IDs cannot be enumerated.</li>
+        <li><strong>Least-privilege IAM.</strong> Each Lambda has its own role. The shares function cannot touch S3; the public function cannot create or delete records.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Files and links</h3>
+      <ul>
+        <li><strong>Private bucket.</strong> Block Public Access is on. A raw object URL returns 403. Pre-signed URLs are signed requests, not public objects.</li>
+        <li><strong>Upload conditions.</strong> The pre-signed POST enforces a 1-byte to 2-MB range, the exact content type, and the key prefix. The complete step repeats the check with <code>HeadObject</code>.</li>
+        <li><strong>256-bit tokens.</strong> 32 random bytes become 43 URL-safe characters. The lookup uses a SHA-256 hash.</li>
+        <li><strong>Short-lived URLs.</strong> The final download URL expires in 60 seconds; previews expire in 5 minutes.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Link rules</h3>
+      <ul>
+        <li><strong>Every open is checked.</strong> Revoked, expired, download cap, and file status are validated before metadata or a URL is returned.</li>
+        <li><strong>TTL is not security.</strong> DynamoDB TTL may lag; the code always checks <code>expiresAt</code> and <code>revoked</code> explicitly.</li>
+        <li><strong>Atomic download counter.</strong> <code>claimDownload()</code> uses a conditional update, so two simultaneous requests cannot both take the 50th slot.</li>
+        <li><strong>No-store responses.</strong> JSON responses use <code>Cache-Control: no-store</code>; the public redirect adds <code>Referrer-Policy: no-referrer</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Platform and operations</h3>
+      <ul>
+        <li><strong>CORS allow-list.</strong> Only the CloudFront domain and localhost development origins are allowed.</li>
+        <li><strong>TLS-only buckets.</strong> A bucket policy denies any request where <code>aws:SecureTransport</code> is false.</li>
+        <li><strong>Encryption at rest.</strong> S3 uses SSE-S3; DynamoDB has encryption enabled.</li>
+        <li><strong>Secrets.</strong> Demo passwords come from environment variables, not git. No access keys or <code>.env</code> files are committed.</li>
+        <li><strong>Throttling.</strong> API Gateway limits requests to 10/second with a burst of 20.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What we do not have</h2>
+  <p>Be honest about this before she asks. It makes the project sound mature, not incomplete.</p>
+  <ul>
+    <li>No antivirus or malware scanning. A real product should scan uploads.</li>
+    <li>No MFA and no advanced Cognito security features (they cost extra).</li>
+    <li>No WAF, no custom domain, no KMS customer-managed keys.</li>
+    <li>No audit trail of every download. We store the count and the last download time, not a full log.</li>
+    <li>No password-protected links. The only secret is the token itself.</li>
+  </ul>
+
+  <div class="box indigo">
+    <span class="box-title">The security sentence to memorise</span>
+    <p>"The bucket is private, the API trusts only Cognito JWTs, every share request is checked against DynamoDB, and the download URL is generated only after that check and expires in 60 seconds."</p>
+  </div>
+</div>
+
+<!-- ==================== 9. LIMITS AND COST ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 09</span>
+  <h1><span class="num">9.</span> Limits, cost, and free tier</h1>
+  <p class="lede">These are the numbers she is most likely to test. Know them without looking.</p>
+
+  <h2>Product limits</h2>
+  <table>
+    <thead><tr><th style="width:38%">Limit</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Accounts</td><td>Invite-only; created by an administrator</td></tr>
+      <tr><td>File size</td><td><strong>2 MB</strong> per file</td></tr>
+      <tr><td>Storage per account</td><td><strong>100 MB</strong></td></tr>
+      <tr><td>File count</td><td>No app-level limit; storage cap applies</td></tr>
+      <tr><td>Allowed types</td><td>PDF, PNG, JPG/JPEG, WEBP, TXT, DOCX</td></tr>
+      <tr><td>Link expiry</td><td><strong>5 minutes to 7 days</strong></td></tr>
+      <tr><td>Active links per account</td><td><strong>5</strong></td></tr>
+      <tr><td>Downloads per link</td><td><strong>50</strong></td></tr>
+      <tr><td>Upload URL lifetime</td><td>5 minutes</td></tr>
+      <tr><td>Download URL lifetime</td><td><strong>60 seconds</strong></td></tr>
+      <tr><td>Preview URL lifetime</td><td>5 minutes</td></tr>
+      <tr><td>API throttle</td><td>10 requests/second, burst 20</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cost design</h2>
+  <table>
+    <thead><tr><th style="width:22%">Service</th><th>Why it is cheap</th></tr></thead>
+    <tbody>
+      <tr><td>Lambda</td><td>3 small functions, arm64, 256 MB. Always-free request allowance covers a demo many times over.</td></tr>
+      <tr><td>DynamoDB</td><td>Provisioned 5 RCU / 5 WCU per table and GSI (25 total). This is inside the free tier. On-demand is not covered by the DynamoDB free tier.</td></tr>
+      <tr><td>S3</td><td>Private, small files, SSE-S3 (free), lifecycle rule for incomplete uploads. S3 storage and requests are metered on an old account.</td></tr>
+      <tr><td>CloudFront</td><td>Always-free 1 TB / 10 million requests per month. Default domain, no custom domain.</td></tr>
+      <tr><td>Cognito</td><td>50,000 monthly active users free tier.</td></tr>
+      <tr><td>API Gateway</td><td>HTTP API, not REST API. Metered, but pennies for a demo.</td></tr>
+      <tr><td>CloudWatch</td><td>7-14 day log retention, small log volume.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box amber">
+    <span class="box-title">The cost answer</span>
+    <p>On a new AWS Free-plan account, the project is designed to stay at <strong>$0.00</strong>. On our older pay-as-you-go account, S3 and API Gateway are metered, so the expected bill is <strong>well under $0.05</strong> for the month. We have a <strong>$0.01 budget alert</strong> and we clean up after the demo. Do not claim that $0.00 is guaranteed on the old account.</p>
+  </div>
+
+  <h2>What we deliberately did not create</h2>
+  <p>Route 53 hosted zone, WAF, customer-managed KMS keys, NAT Gateway, EC2, RDS, unattached Elastic IPs, X-Ray tracing, DynamoDB auto scaling, CloudFront dedicated IPs, and Cognito advanced security features. Each one would add cost or complexity without helping the demo.</p>
+
+  <h2>Cleanup after the presentation</h2>
+  <ol>
+    <li>Empty the file bucket: <code>aws s3 rm s3://clouddrop-files-&lt;account-id&gt;-ap-south-1 --recursive</code></li>
+    <li>Empty the frontend bucket: <code>aws s3 rm s3://clouddrop-frontend-&lt;account-id&gt;-ap-south-1 --recursive</code></li>
+    <li>Disable and delete the CloudFront distribution in the console.</li>
+    <li>Delete the stack: <code>sam delete --stack-name clouddrop --region ap-south-1</code></li>
+    <li>Delete leftover CloudWatch log groups (or let the 14-day retention expire them).</li>
+    <li>Check <strong>Billing → Bills</strong> after 24 hours.</li>
+  </ol>
+  <p class="small muted">If <code>sam delete</code> fails, it is usually because a bucket is not empty or CloudFront is still enabled. Empty the bucket or disable the distribution first.</p>
+</div>
+
+<!-- ==================== 10. TESTING ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 10</span>
+  <h1><span class="num">10.</span> What we tested</h1>
+  <p class="lede">The project is deployed and the main flows have been exercised against the live stack. The unit tests pass. Be precise about what is tested and what is only enforced by code.</p>
+
+  <h2>Unit tests</h2>
+  <p>Two Vitest files, <strong>12 tests</strong>, all passing:</p>
+  <table>
+    <thead><tr><th style="width:28%">Area</th><th>What is checked</th></tr></thead>
+    <tbody>
+      <tr><td>Share tokens</td><td>43-character URL-safe token; a different token every time; deterministic 64-character SHA-256 hash; malformed tokens rejected.</td></tr>
+      <tr><td>File names</td><td>Trimming; rejection of <code>../</code>, backslashes, null bytes, and control characters.</td></tr>
+      <tr><td>File size</td><td>Positive integer within the limit; rejects zero, oversized, and fractional values.</td></tr>
+      <tr><td>Content types</td><td>Only the configured MIME types; the MIME type must match the file extension.</td></tr>
+      <tr><td>Safe S3 names</td><td>Unsafe characters replaced; path traversal is not possible through the object name.</td></tr>
+      <tr><td>Share expiry</td><td>Defaults to 1 hour; accepts 5 minutes to 7 days; rejects values outside the range and non-numbers.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Deployed end-to-end checks</h2>
+  <table>
+    <thead><tr><th style="width:48%">Test</th><th>Expected result</th></tr></thead>
+    <tbody>
+      <tr><td>Owner signs in with Cognito</td><td>Dashboard loads with the owner's email</td></tr>
+      <tr><td>Upload a small PDF</td><td>Progress reaches 100%; row appears as READY</td></tr>
+      <tr><td>List files</td><td>Only the owner's files are returned</td></tr>
+      <tr><td>Create a 5-minute link and open it in incognito</td><td>Share page shows file name, size, expiry, preview; download works without login</td></tr>
+      <tr><td>Revoke the link</td><td>Refresh shows "This link was revoked" (410)</td></tr>
+      <tr><td>Wait for a 5-minute link to expire</td><td>Page shows "This link has expired" (410)</td></tr>
+      <tr><td>Sign in as the viewer</td><td>Owner's files are not visible; the owner's file ID returns 404</td></tr>
+      <tr><td>Open the raw S3 object URL</td><td>403 because the bucket is private</td></tr>
+      <tr><td>Delete a file</td><td>Object, metadata, and shares are removed; links stop working</td></tr>
+      <tr><td>Call the API without a token</td><td>401 from API Gateway</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What we have not tested manually</h2>
+  <ul>
+    <li>The full 50-download path (the cap is enforced by the conditional update in code, but we have not burned 50 downloads in the demo).</li>
+    <li>A true simultaneous race on the 50th download. The DynamoDB condition is atomic, so only one request can take the slot.</li>
+    <li>Malware scanning, very large files, and high-load behaviour.</li>
+    <li>Cross-region failover. The stack is single-region by design.</li>
+  </ul>
+
+  <div class="box green">
+    <span class="box-title">If she asks "is it tested?"</span>
+    <p>"Yes. We have 12 unit tests for token and validation logic, and we tested the deployed flows: upload, share, incognito preview and download, revoke, expiry, user isolation, and the raw S3 403. The download cap is enforced atomically in DynamoDB but we have not manually exhausted 50 downloads."</p>
+  </div>
+</div>
+
+<!-- ==================== 11. DEMO SCRIPT ==================== -->
+<div class="section newpage">
+  <span class="eyebrow">Section 11</span>
+  <h1><span class="num">11.</span> Demo script</h1>
+  <p class="lede">Ten minutes. Do the steps in this order. The point is to show one file moving through the system and then show the link failing in two different ways.</p>
+
+  <h2>Before you start</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Checklist</h3>
+      <ul class="checklist">
+        <li>Frontend URL opens and shows the landing page</li>
+        <li>Owner and viewer passwords are written down</li>
+        <li>Two small test files under 2 MB (PDF and image)</li>
+        <li>One incognito window or second browser profile</li>
+        <li>AWS console tabs: S3, DynamoDB, CloudWatch</li>
+        <li>CloudFront distribution is deployed, not "InProgress"</li>
+        <li>Backup: screenshots in <code>docs/screenshots/</code> and a recorded video</li>
+        <li>Phone hotspot ready in case lab Wi-Fi fails</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What to have open</h3>
+      <ul>
+        <li>Tab 1: CloudDrop frontend, signed out</li>
+        <li>Tab 2: S3 bucket <code>clouddrop-files-&lt;account-id&gt;-ap-south-1</code></li>
+        <li>Tab 3: DynamoDB table <code>clouddrop-table</code></li>
+        <li>Tab 4: CloudWatch log group for the public function</li>
+        <li>Incognito window: blank tab</li>
+      </ul>
+      <p class="small muted">Do not open the AWS console on the projector until you need it. Switching tabs in front of the class looks messy.</p>
+    </div>
+  </div>
+
+  <h2>The 10-minute flow</h2>
+  <table>
+    <thead><tr><th style="width:10%">Time</th><th style="width:42%">Do this</th><th>Say this</th></tr></thead>
+    <tbody>
+      <tr><td>0:00</td><td>Show the architecture diagram / landing page.</td><td>"CloudDrop is a serverless document-sharing app. There is no EC2 and no always-on server."</td></tr>
+      <tr><td>0:45</td><td>Sign in as <code>owner@clouddrop.demo</code>.</td><td>"Accounts are invite-only. The owner signs in through Cognito and gets a JWT."</td></tr>
+      <tr><td>1:15</td><td>Point at the stats: 2 MB, 100 MB, active links.</td><td>"Every account has the same guardrails: 2 MB per file, 100 MB storage, 5 active links."</td></tr>
+      <tr><td>1:45</td><td>Upload a small PDF.</td><td>"The browser asks Lambda for a pre-signed POST, then uploads straight to private S3. The file never goes through Lambda."</td></tr>
+      <tr><td>2:45</td><td>Show the READY row.</td><td>"The complete call checks the real object with HeadObject and marks it READY."</td></tr>
+      <tr><td>3:15</td><td>Open S3, show the object is private. Paste the raw object URL.</td><td>"The bucket blocks public access. A raw URL returns 403. Only signed requests work."</td></tr>
+      <tr><td>4:15</td><td>Back in CloudDrop: Share → 5 minutes → Create link → Copy.</td><td>"The link points to a CloudFront page, not to S3. It contains a 256-bit token."</td></tr>
+      <tr><td>5:00</td><td>Open the link in incognito.</td><td>"No login. The page asks Lambda for file info and a preview. Lambda checks DynamoDB first."</td></tr>
+      <tr><td>5:45</td><td>Click Download.</td><td>"The download URL is generated now, after the check, and expires in 60 seconds."</td></tr>
+      <tr><td>6:30</td><td>Back as owner: Share → Revoke. Refresh incognito.</td><td>"Revoked. The next request sees the flag in DynamoDB and returns 410."</td></tr>
+      <tr><td>7:15</td><td>Create another 5-minute link. Wait or use a pre-created expired link.</td><td>"Expiry is checked on every request. TTL is only cleanup; it is not the security control."</td></tr>
+      <tr><td>8:15</td><td>Sign in as viewer in the second browser.</td><td>"The viewer sees an empty workspace. The owner's files are isolated by the Cognito subject."</td></tr>
+      <tr><td>9:15</td><td>Close with the cost/security summary.</td><td>"No servers, private storage, login-free recipients, and a bill well under $0.05."</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Optional console proof (only if asked)</h2>
+  <ul>
+    <li><strong>S3:</strong> open the object under <code>uploads/&lt;ownerSub&gt;/&lt;fileId&gt;/</code>. Show that "Block all public access" is on. Try the object URL in a new tab → 403.</li>
+    <li><strong>DynamoDB:</strong> open the share item. Point at <code>tokenHash</code>, <code>expiresAt</code>, <code>revoked</code>, <code>downloadCount</code>, and <code>maxDownloads</code>. Do not show the raw token on the projector.</li>
+    <li><strong>CloudWatch:</strong> open the public function's latest log stream and show the request IDs. Do not scroll through logs for long.</li>
+  </ul>
+
+  <div class="box red">
+    <span class="box-title">Do not do this</span>
+    <p>Do not wait five real minutes in silence for expiry. Create the expiry link early, or use a pre-created expired link, and keep talking while it runs out. Do not open the raw token in DynamoDB on the projector. Do not claim the bucket is public. Do not claim a pre-signed URL is revocable.</p>
+  </div>
+</div>
+
+<!-- ==================== 12. Q&A ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 12</span>
+  <h1><span class="num">12.</span> Questions Ms. Ishani Rana may ask</h1>
+  <p class="lede">Read these aloud with a teammate. The goal is a short, correct answer, not a lecture. The questions are grouped by topic.</p>
+
+  <h2>Basics</h2>
+  <div class="qa"><p class="q"><span>1.</span> What is CloudDrop?</p><p class="a">A serverless document-sharing app on AWS. An owner uploads a file, creates a time-limited link, and can revoke it. A recipient can open the link without an account.</p></div>
+  <div class="qa"><p class="q"><span>2.</span> What problem does it solve?</p><p class="a">It removes the recipient account requirement while still giving the owner control: expiry, revocation, download limits, and private storage.</p></div>
+  <div class="qa"><p class="q"><span>3.</span> Why not just use Google Drive?</p><p class="a">Drive is a shared drive. CloudDrop is a controlled handoff. It is also a deliberate exercise in building auth, storage, metadata, and expiry on AWS.</p></div>
+  <div class="qa"><p class="q"><span>4.</span> What is the tech stack?</p><p class="a">React, Vite, and TypeScript on the frontend; Node.js 22 Lambdas with the AWS SDK v3 on the backend; Cognito, API Gateway, DynamoDB, S3, and CloudFront on AWS; SAM for infrastructure.</p></div>
+  <div class="qa"><p class="q"><span>5.</span> Who did what?</p><p class="a">Priyam: SAM/Cognito/API/IAM and the share dialog/deployment. Ariha: DynamoDB model and file APIs. Dev: share/revoke/public APIs and the frontend shell. All: tests, docs, and demo.</p></div>
+
+  <h2>Architecture</h2>
+  <div class="qa"><p class="q"><span>6.</span> Why serverless?</p><p class="a">No servers to patch, automatic scaling, and pay-per-use pricing. For a small document app, managing EC2 would add cost and operational work without adding value.</p></div>
+  <div class="qa"><p class="q"><span>7.</span> Why three Lambda functions?</p><p class="a">Separation of concerns and permissions. The files function needs S3 and DynamoDB; the shares function only needs DynamoDB; the public function needs read/update on DynamoDB and read on S3. Separate roles are safer.</p></div>
+  <div class="qa"><p class="q"><span>8.</span> Why API Gateway?</p><p class="a">It gives us routing, a Cognito JWT authorizer, CORS, and throttling without writing an auth or HTTP server. HTTP APIs are also cheaper than REST APIs.</p></div>
+  <div class="qa"><p class="q"><span>9.</span> Why CloudFront?</p><p class="a">It hosts the React app over HTTPS, caches assets, supports the SPA fallback, and keeps the frontend bucket private through Origin Access Control. It also serves the share page at <code>/s/{token}</code>.</p></div>
+  <div class="qa"><p class="q"><span>10.</span> Why no EC2?</p><p class="a">There is nothing that needs a long-running server. Lambda handles requests, S3 stores files, DynamoDB stores metadata, and CloudFront serves the frontend.</p></div>
+  <div class="qa"><p class="q"><span>11.</span> What is a cold start?</p><p class="a">The first invocation of an idle Lambda can take longer while AWS initializes the runtime. It is not a problem for this demo. Provisioned concurrency could remove it, but it costs money.</p></div>
+  <div class="qa"><p class="q"><span>12.</span> How would this scale?</p><p class="a">The managed services scale automatically. At larger scale we would switch DynamoDB to on-demand capacity, raise Lambda concurrency, add per-user rate limits, and probably add a queue for processing.</p></div>
+
+  <h2>Authentication</h2>
+  <div class="qa"><p class="q"><span>13.</span> How does login work?</p><p class="a">The frontend uses Amplify Auth with Cognito. The user signs in with email and password, Cognito returns ID, access, and refresh tokens, and the frontend sends the ID token as a Bearer token.</p></div>
+  <div class="qa"><p class="q"><span>14.</span> Where is the JWT checked?</p><p class="a">API Gateway's Cognito authorizer checks it before the Lambda runs. The Lambda also calls <code>requireAuth()</code>, which reads the <code>sub</code> claim and rejects requests without it.</p></div>
+  <div class="qa"><p class="q"><span>15.</span> What happens when the token expires?</p><p class="a">The API returns 401. Amplify can refresh the session using the refresh token; if that fails, the user signs in again. The ID token lasts one hour and the refresh token lasts 30 days.</p></div>
+  <div class="qa"><p class="q"><span>16.</span> Why invite-only?</p><p class="a">It keeps the demo controlled and avoids open registration. Cognito is configured with <code>AllowAdminCreateUserOnly</code>, and <code>seed-users.mjs</code> creates the owner and viewer accounts.</p></div>
+
+  <h2>Upload</h2>
+  <div class="qa"><p class="q"><span>17.</span> How does an upload work?</p><p class="a">The browser calls <code>POST /files</code>, Lambda creates a PENDING record and returns a pre-signed POST, the browser uploads directly to S3, then calls <code>/complete</code> and Lambda verifies the object with HeadObject.</p></div>
+  <div class="qa"><p class="q"><span>18.</span> Why not upload through Lambda?</p><p class="a">Lambda synchronous payloads are capped at 6 MB, and proxying file bytes adds cost and latency. Direct-to-S3 avoids both.</p></div>
+  <div class="qa"><p class="q"><span>19.</span> How is the 2 MB limit enforced?</p><p class="a">Three places: the browser checks before uploading, the pre-signed POST has a <code>content-length-range</code> condition, and the complete step checks the real size with HeadObject and rejects the object if it is wrong.</p></div>
+  <div class="qa"><p class="q"><span>20.</span> What stops a fake content type?</p><p class="a">The server matches the file extension to an allowed MIME type, the pre-signed POST requires the exact Content-Type, and the complete step checks the object's content type again.</p></div>
+  <div class="qa"><p class="q"><span>21.</span> What if the upload succeeds but complete fails?</p><p class="a">The record stays PENDING and cannot be shared. The owner can retry complete. A production system would add an event-driven cleanup for abandoned PENDING records.</p></div>
+  <div class="qa"><p class="q"><span>22.</span> Where is the file stored?</p><p class="a">In a private S3 bucket under <code>uploads/&lt;ownerSub&gt;/&lt;fileId&gt;/&lt;safeName&gt;</code>. The owner's Cognito subject is part of the key.</p></div>
+
+  <h2>Sharing and revocation</h2>
+  <div class="qa"><p class="q"><span>23.</span> How is a share link created?</p><p class="a">The owner calls <code>POST /files/{fileId}/shares</code>. Lambda checks ownership and READY status, counts active links, generates a token, stores the share record, and returns <code>/s/{token}</code>.</p></div>
+  <div class="qa"><p class="q"><span>24.</span> Why is the token 43 characters?</p><p class="a">It is 32 random bytes encoded with base64url, which gives 43 URL-safe characters and 256 bits of entropy. Guessing is not feasible.</p></div>
+  <div class="qa"><p class="q"><span>25.</span> Why store both the hash and the raw token?</p><p class="a">The hash is used for lookup so a database leak does not expose live links. The raw token is stored privately so the owner can re-copy an active link. It is returned only to the authenticated owner.</p></div>
+  <div class="qa"><p class="q"><span>26.</span> How does revocation work?</p><p class="a">The owner calls <code>DELETE /shares/{shareId}</code>. Lambda verifies ownership and sets <code>revoked = true</code>. Every public request checks that flag and returns 410 once it is set.</p></div>
+  <div class="qa"><p class="q"><span>27.</span> Why can't a raw pre-signed URL be revoked?</p><p class="a">S3 validates the signature and expiry; it does not consult DynamoDB. Once a URL is handed out, S3 honours it until it expires. That is why we put a Lambda-checked page in front of the file.</p></div>
+  <div class="qa"><p class="q"><span>28.</span> What happens at expiry?</p><p class="a">The public Lambda compares <code>expiresAt</code> with server time on every request and returns 410. DynamoDB TTL deletes the item later, but security never depends on TTL.</p></div>
+  <div class="qa"><p class="q"><span>29.</span> What is the 50-download cap?</p><p class="a">Each share has <code>maxDownloads = 50</code>. Each successful download increments <code>downloadCount</code> atomically. The 51st request is rejected with 410.</p></div>
+  <div class="qa"><p class="q"><span>30.</span> What if two downloads race at 50?</p><p class="a">The counter uses a DynamoDB conditional update. Only one request can satisfy the condition; the other gets a conditional failure and returns 410. There is no double count.</p></div>
+
+  <h2>DynamoDB and data</h2>
+  <div class="qa"><p class="q"><span>31.</span> Why a single table?</p><p class="a">It keeps permissions and operations simple and supports all access patterns through GSIs. It is a common DynamoDB pattern for a small app.</p></div>
+  <div class="qa"><p class="q"><span>32.</span> What are the four GSIs?</p><p class="a">OwnerIndex lists a user's files. TokenIndex resolves a share by token hash. FileSharesIndex lists links for a file. OwnerSharesIndex counts links for an account.</p></div>
+  <div class="qa"><p class="q"><span>33.</span> Why provisioned capacity?</p><p class="a">The DynamoDB free tier covers provisioned capacity, not on-demand. 5 RCU / 5 WCU per table and GSI (25 total) is enough for the demo and stays inside the free allowance.</p></div>
+  <div class="qa"><p class="q"><span>34.</span> What if TTL has not deleted an expired share?</p><p class="a">That is expected. TTL can lag. The public Lambda always checks <code>expiresAt</code> and <code>revoked</code>, so an expired item still cannot be used.</p></div>
+
+  <h2>Security</h2>
+  <div class="qa"><p class="q"><span>35.</span> How do you stop user A from seeing user B's files?</p><p class="a">Every file record has <code>ownerSub</code>. Listing queries the OwnerIndex for the signed-in subject, and every direct file operation compares the owner. A non-owned file ID returns 404.</p></div>
+  <div class="qa"><p class="q"><span>36.</span> Why 404 instead of 403?</p><p class="a">A 403 would confirm that the ID exists. A 404 makes file IDs harder to enumerate.</p></div>
+  <div class="qa"><p class="q"><span>37.</span> Is the S3 bucket public?</p><p class="a">No. Block Public Access is on. A raw object URL returns 403. Pre-signed URLs are signed requests, not public objects.</p></div>
+  <div class="qa"><p class="q"><span>38.</span> How are secrets handled?</p><p class="a">Demo passwords come from environment variables and are not committed. No AWS access keys or <code>.env</code> files are in the repo. Deployment uses the AWS CLI profile.</p></div>
+  <div class="qa"><p class="q"><span>39.</span> What about CORS?</p><p class="a">Both S3 and API Gateway allow only the CloudFront domain and localhost development origins. There is no wildcard in production.</p></div>
+  <div class="qa"><p class="q"><span>40.</span> What would you add for production?</p><p class="a">Malware scanning, MFA, WAF, a custom domain and ACM certificate, audit logging, customer-managed KMS keys, backups, and a CI/CD pipeline.</p></div>
+
+  <h2>Tricky questions</h2>
+  <div class="qa"><p class="q"><span>41.</span> What happens if the owner deletes a file?</p><p class="a">The object is deleted from S3, the share records are deleted, and the file item is removed. Any remaining link returns 410 <code>file_unavailable</code>.</p></div>
+  <div class="qa"><p class="q"><span>42.</span> What if S3 and DynamoDB disagree?</p><p class="a">Complete checks S3 before marking READY. Delete removes S3 first, then shares, then metadata. A failed delete could leave an orphan, so production would use a reconciliation job.</p></div>
+  <div class="qa"><p class="q"><span>43.</span> What is the biggest weakness?</p><p class="a">The lack of malware scanning, the 2 MB limit, and the fact that the raw share token is stored for re-copy. Those are deliberate demo trade-offs, not hidden surprises.</p></div>
+  <div class="qa"><p class="q"><span>44.</span> Why no virus scan?</p><p class="a">It adds cost and complexity. A production version could use GuardDuty Malware Protection for S3 or a ClamAV Lambda triggered on upload.</p></div>
+  <div class="qa"><p class="q"><span>45.</span> What would you do differently?</p><p class="a">Use an S3 event to mark uploads READY instead of a client follow-up call, add virus scanning, add email delivery, add an audit trail, and automate deployment with GitHub Actions OIDC.</p></div>
+</div>
+
+<!-- ==================== 13. IF DEMO BREAKS ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 13</span>
+  <h1><span class="num">13.</span> If the demo breaks</h1>
+  <p class="lede">Stay calm. Most failures have a one-line cause. If the live stack is unusable, switch to the backup instead of debugging in front of the class.</p>
+
+  <table>
+    <thead><tr><th style="width:26%">Symptom</th><th style="width:30%">Likely cause</th><th>Quick fix</th></tr></thead>
+    <tbody>
+      <tr><td>Sign-in fails</td><td>Wrong password, or the user was not seeded</td><td>Check the password. Re-run <code>seed-users.mjs</code>. Use the viewer account as a backup.</td></tr>
+      <tr><td>API returns 401</td><td>Missing/expired token, or wrong user pool/client config</td><td>Sign out and sign in again. Confirm <code>VITE_USER_POOL_ID</code> and <code>VITE_USER_POOL_CLIENT_ID</code> match the stack outputs.</td></tr>
+      <tr><td>Upload returns 403</td><td>CORS origin or Content-Type mismatch</td><td>Use the deployed site, not a random origin. Upload a supported type. Check the S3 CORS rules.</td></tr>
+      <tr><td>Upload succeeds but row stays PENDING</td><td>The complete call failed</td><td>Click Refresh; if still PENDING, delete and re-upload. In a real app, an S3 event would handle this.</td></tr>
+      <tr><td>Share page says revoked/expired</td><td>Expected behaviour, or the link is old</td><td>Create a new 5-minute link. This is often the demo, not a bug.</td></tr>
+      <tr><td>CloudFront shows an old page</td><td>Cache invalidation not finished</td><td>Wait 1-2 minutes, or run <code>aws cloudfront create-invalidation --distribution-id &lt;id&gt; --paths "/*"</code>.</td></tr>
+      <tr><td>API unreachable</td><td>Stack deleted or wrong URL</td><td>Check <code>ApiUrl</code> in the stack outputs. Re-deploy if needed.</td></tr>
+      <tr><td>No internet</td><td>Lab Wi-Fi</td><td>Switch to phone hotspot, or play the backup video and walk through screenshots.</td></tr>
+      <tr><td><code>sam delete</code> fails</td><td>Bucket not empty or CloudFront still enabled</td><td>Empty both buckets, disable CloudFront, wait for "Deployed", then delete.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="box green">
+      <span class="box-title">If the live app fails</span>
+      <p>Open the screenshots in <code>docs/screenshots/</code>. Walk through the same story: upload, private bucket, share page, revoke. Then show the backup video if you have one.</p>
+    </div>
+    <div class="box amber">
+      <span class="box-title">If a question stumps you</span>
+      <p>Say what you know, then say what you would check. "I know the token is hashed for lookup; I would check the exact TTL behaviour in <code>shares-repo.ts</code>." Honesty scores better than a guess.</p>
+    </div>
+  </div>
+
+  <h2>Emergency one-liners</h2>
+  <ul>
+    <li>"That 410 is the feature working: the link is revoked."</li>
+    <li>"The bucket is private, so the raw URL is supposed to return 403."</li>
+    <li>"The browser uploads directly to S3; Lambda only signs the request."</li>
+    <li>"The share link is a page, not the file."</li>
+    <li>"TTL is cleanup; the Lambda checks expiry explicitly."</li>
+  </ul>
+</div>
+
+<!-- ==================== 14. LIMITATIONS ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 14</span>
+  <h1><span class="num">14.</span> Limitations and future work</h1>
+  <p class="lede">Say these before she finds them. A known limitation is a design decision; an unknown one is a gap.</p>
+
+  <table>
+    <thead><tr><th style="width:30%">Limitation</th><th style="width:35%">Impact</th><th>Improvement</th></tr></thead>
+    <tbody>
+      <tr><td>2 MB per file</td><td>Fine for documents, not for large media</td><td>Pre-signed PUT + multipart upload with a higher cap</td></tr>
+      <tr><td>No malware scanning</td><td>An infected file could be shared</td><td>GuardDuty Malware Protection for S3 or a ClamAV Lambda</td></tr>
+      <tr><td>No folders or versioning</td><td>Flat file list only</td><td>Add a folder prefix or a parent ID; use S3 versioning</td></tr>
+      <tr><td>No email delivery</td><td>Owner must copy the link manually</td><td>Amazon SES to send the link</td></tr>
+      <tr><td>No password-protected links</td><td>Anyone with the token can open it</td><td>Hash a password into the share record and require it on the page</td></tr>
+      <tr><td>No full audit trail</td><td>Only count and last download time</td><td>Write an audit item per download</td></tr>
+      <tr><td>Raw token stored</td><td>Owner can re-copy a link; a DB leak would expose active links</td><td>Store only the hash and show the link once at creation</td></tr>
+      <tr><td>List capped at 100</td><td>No pagination in the UI</td><td>Add a cursor and a "load more" button</td></tr>
+      <tr><td>Single region</td><td>Regional outage takes the app down</td><td>Multi-region active-passive is a much bigger project</td></tr>
+      <tr><td>Manual deployment</td><td>Human error and no CI checks</td><td>GitHub Actions with OIDC, tests, and SAM deploy</td></tr>
+      <tr><td>No custom domain</td><td>CloudFront URL is long</td><td>Route 53 + ACM certificate</td></tr>
+      <tr><td>Cost not literally $0 on old account</td><td>S3 and API Gateway are metered</td><td>Use a Free-plan or AWS Academy account for a true $0</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box indigo">
+    <span class="box-title">If she asks "what would you do with more time?"</span>
+    <p>Pick three: malware scanning, email delivery through SES, and an S3 event that marks uploads READY automatically. Then mention CI/CD and an audit trail. Do not list all twelve; it sounds unfocused.</p>
+  </div>
+</div>
+
+<!-- ==================== 15. TEAM ==================== -->
+<div class="section">
+  <span class="eyebrow">Section 15</span>
+  <h1><span class="num">15.</span> Who did what and current status</h1>
+  <p class="lede">Be ready to answer "who built which part?" without looking around the room.</p>
+
+  <table>
+    <thead><tr><th style="width:38%">Area</th><th style="width:22%">Primary</th><th>Support</th></tr></thead>
+    <tbody>
+      <tr><td>SAM template, Cognito, API Gateway, IAM, budget</td><td>Priyam</td><td>Ariha</td></tr>
+      <tr><td>DynamoDB model; upload/complete/list/delete APIs</td><td>Ariha</td><td>Dev</td></tr>
+      <tr><td>Share, revoke, and public-download APIs</td><td>Dev</td><td>Priyam</td></tr>
+      <tr><td>Frontend shell, auth screens, dashboard</td><td>Dev</td><td>Ariha</td></tr>
+      <tr><td>Share dialog, upload UX, deployed hosting</td><td>Priyam</td><td>Dev</td></tr>
+      <tr><td>Tests, docs, demo script, report</td><td>All</td><td>-</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Current status</h2>
+  <table>
+    <thead><tr><th style="width:65%">Item</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Backend stack deployed in <code>ap-south-1</code></td><td>Done</td></tr>
+      <tr><td>Cognito owner and viewer accounts seeded</td><td>Done</td></tr>
+      <tr><td>Frontend deployed through CloudFront</td><td>Done</td></tr>
+      <tr><td>Upload, list, download, delete</td><td>Done</td></tr>
+      <tr><td>Share, preview, anonymous download</td><td>Done</td></tr>
+      <tr><td>Revoke and expiry</td><td>Done</td></tr>
+      <tr><td>User isolation</td><td>Done</td></tr>
+      <tr><td>Unit tests</td><td>12 tests passing</td></tr>
+      <tr><td>Demo rehearsal</td><td>To do</td></tr>
+      <tr><td>Backup video / screenshots</td><td>Screenshots ready; video optional</td></tr>
+      <tr><td>Cleanup after presentation</td><td>Pending</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box amber">
+    <span class="box-title">Team rule for the viva</span>
+    <p>If a question is about someone else's area, answer the part you know and hand over: "Ariha built the file APIs; she can explain the HeadObject step." Do not invent details.</p>
+  </div>
+</div>
+
+<!-- ==================== 16. GLOSSARY ==================== -->
+<div class="section newpage">
+  <span class="eyebrow">Section 16</span>
+  <h1><span class="num">16.</span> Mini glossary and commands</h1>
+  <p class="lede">Only the terms and commands we actually use. If you can explain these, you can survive most of the viva.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <thead><tr><th style="width:24%">Term</th><th>Meaning in this project</th></tr></thead>
+    <tbody>
+      <tr><td>Serverless</td><td>No server we manage. AWS runs the compute and scales it on demand.</td></tr>
+      <tr><td>Lambda</td><td>A function that runs on a request. We have files, shares, and public-download functions.</td></tr>
+      <tr><td>API Gateway</td><td>The HTTP entry point. It routes requests and validates the Cognito JWT.</td></tr>
+      <tr><td>Cognito</td><td>The user directory. It stores accounts and issues tokens.</td></tr>
+      <tr><td>JWT</td><td>A signed token that proves who the user is. The frontend sends it in the Authorization header.</td></tr>
+      <tr><td>Pre-signed URL/POST</td><td>A time-limited signed request that lets the browser upload to or download from S3 without making the bucket public.</td></tr>
+      <tr><td>S3</td><td>Object storage for the uploaded files and the built frontend.</td></tr>
+      <tr><td>CloudFront</td><td>The CDN that serves the frontend and the share page over HTTPS.</td></tr>
+      <tr><td>OAC</td><td>Origin Access Control. It lets CloudFront read a private S3 bucket without making the bucket public.</td></tr>
+      <tr><td>DynamoDB</td><td>The NoSQL database for file and share metadata.</td></tr>
+      <tr><td>GSI</td><td>Global Secondary Index. An extra way to query the table, such as by owner or token hash.</td></tr>
+      <tr><td>TTL</td><td>Time to live. DynamoDB deletes items after a timestamp; we use it only for cleanup.</td></tr>
+      <tr><td>SSE-S3</td><td>Server-side encryption managed by S3. Free and sufficient for this project.</td></tr>
+      <tr><td>CORS</td><td>Browser rule that decides which origins may call the API or upload to S3.</td></tr>
+      <tr><td>Cold start</td><td>Extra latency when Lambda initializes an idle function.</td></tr>
+      <tr><td>SHA-256</td><td>The hash we store for token lookup. The raw token is not used as the database key.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Commands</h2>
+  <pre><code># Backend: install, build, test
+cd backend
+npm install
+npm run build
+npm test
+
+# Deploy infrastructure
+$env:AWS_PROFILE = "clouddrop"
+sam validate --region ap-south-1
+sam build
+sam deploy --guided
+
+# Seed demo users (passwords come from environment variables)
+$env:DEMO_OWNER_PASSWORD  = "&lt;owner-password&gt;"
+$env:DEMO_VIEWER_PASSWORD = "&lt;viewer-password&gt;"
+node scripts/seed-users.mjs
+
+# Deploy frontend
+$env:AWS_PROFILE = "clouddrop"
+node scripts/deploy-frontend.mjs
+
+# Local frontend
+cd frontend
+npm install
+npm run dev
+
+# Stack outputs
+aws cloudformation describe-stacks --stack-name clouddrop `
+  --query "Stacks[0].Outputs" --output table
+
+# Cleanup
+aws s3 rm s3://clouddrop-files-&lt;account-id&gt;-ap-south-1 --recursive
+aws s3 rm s3://clouddrop-frontend-&lt;account-id&gt;-ap-south-1 --recursive
+sam delete --stack-name clouddrop --region ap-south-1</code></pre>
+
+  <h2>The last ten things to remember</h2>
+  <div class="two-col">
+    <ol>
+      <li>No EC2, no always-on server.</li>
+      <li>Files upload directly to private S3.</li>
+      <li>The share link is a page, not the file.</li>
+      <li>Lambda checks DynamoDB on every open.</li>
+      <li>The download URL lives for 60 seconds.</li>
+    </ol>
+    <ol start="6">
+      <li>The token is 256-bit; the lookup uses SHA-256.</li>
+      <li>Revoke sets a flag; expiry is checked explicitly.</li>
+      <li>Non-owned files return 404 on purpose.</li>
+      <li>2 MB file, 100 MB storage, 5 links, 50 downloads.</li>
+      <li>Old account: under $0.05, not guaranteed $0.00.</li>
+    </ol>
+  </div>
+
+  <div class="box green" style="margin-top:12px;">
+    <span class="box-title">Before you walk in</span>
+    <p>Open the live app once. Sign in as the owner. Upload one small file. Create one link. Revoke it. If all four work, the demo is ready. If not, open section 13 and use the screenshots.</p>
+  </div>
+</div>
+
+</body>
+</html>

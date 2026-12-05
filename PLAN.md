@@ -2,7 +2,7 @@
 
 **Project:** CloudDrop - Serverless Document Sharing Platform
 **Team:** Priyam Goel (1024030691), Ariha (1024030734), Dev Kapla (1024030888)
-**Lab:** L202, Friday 1:50 PM | **Advisor:** Dr. Samya Muhuri
+**Lab:** Friday 1:50 PM | **Advisor:** Dr. Samya Muhuri
 **Source:** `Cloud_Project_Details_1024030691_1024030734_1024030888.pdf`
 **Status:** Deployed and verified on AWS (`ap-south-1`), including the branded share page, invite-only accounts, and abuse limits; remaining work is the report, demo rehearsal, and cleanup plan
 

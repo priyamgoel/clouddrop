@@ -3,7 +3,7 @@
 CloudDrop is a serverless document-sharing platform built on AWS. An authenticated owner uploads a file, creates a time-limited share link, and can revoke it at any time. A recipient can open the link without an AWS or CloudDrop account. Accounts are invite-only and created by an administrator.
 
 **Team:** Priyam Goel (1024030691), Ariha (1024030734), Dev Kapla (1024030888)
-**Lab:** L202, Friday 1:50 PM
+**Lab:** Friday 1:50 PM
 **Region:** `ap-south-1`
 
 ## Current deployment

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1450" viewBox="0 0 1200 1450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#241f4a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d5efc"/>
+    </marker>
+    <marker id="arrowMint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d9a7d"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b98118"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1450" fill="#ffffff"/>
+
+  <!-- AWS boundary -->
+  <rect x="110" y="210" width="980" height="985" rx="28" fill="#fbfaff" stroke="#d8d3ee" stroke-width="2" stroke-dasharray="9 8"/>
+  <text x="146" y="250" fill="#8a86a6" font-size="17" letter-spacing="3" font-weight="700">AWS CLOUD · ap-south-1</text>
+
+  <!-- Owner -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="30" width="440" height="130" rx="20" fill="#ffffff" stroke="#e2dff0" stroke-width="1.4"/>
+  </g>
+  <rect x="380" y="30" width="8" height="130" rx="4" fill="#6d5efc"/>
+  <text x="414" y="70" fill="#6d5efc" font-size="15" letter-spacing="2.6" font-weight="700">OWNER</text>
+  <text x="414" y="108" fill="#171825" font-size="32" font-weight="700">Owner browser</text>
+  <text x="414" y="138" fill="#5f6275" font-size="20">React SPA · Cognito ID token</text>
+
+  <!-- Recipient -->
+  <g filter="url(#shadow)">
+    <rect x="380" y="1300" width="440" height="130" rx="20" fill="#ffffff" stroke="#e2dff0" stroke-width="1.4"/>
+  </g>
+  <rect x="380" y="1300" width="8" height="130" rx="4" fill="#1d9a7d"/>
+  <text x="414" y="1340" fill="#1d9a7d" font-size="15" letter-spacing="2.6" font-weight="700">RECIPIENT</text>
+  <text x="414" y="1378" fill="#171825" font-size="32" font-weight="700">Recipient browser</text>
+  <text x="414" y="1408" fill="#5f6275" font-size="20">No account · no AWS credentials</text>
+
+  <!-- CloudFront -->
+  <g filter="url(#shadow)">
+    <rect x="170" y="270" width="370" height="230" rx="20" fill="#ffffff" stroke="#e2dff0" stroke-width="1.4"/>
+  </g>
+  <rect x="170" y="270" width="370" height="8" rx="4" fill="#4f8ff7"/>
+  <text x="200" y="308" fill="#3b74cf" font-size="15" letter-spacing="2.6" font-weight="700">EDGE</text>
+  <text x="200" y="346" fill="#171825" font-size="32" font-weight="700">CloudFront</text>
+  <line x1="200" y1="366" x2="510" y2="366" stroke="#ece9f7" stroke-width="2"/>
+  <circle cx="208" cy="396" r="5" fill="#4f8ff7"/>
+  <text x="224" y="402" fill="#3d3f52" font-size="20">SPA hosting</text>
+  <circle cx="208" cy="434" r="5" fill="#4f8ff7"/>
+  <text x="224" y="440" fill="#3d3f52" font-size="20">Share page /s/{token}</text>
+  <text x="200" y="480" fill="#828495" font-size="17">HTTPS · private origin (OAC)</text>
+
+  <!-- Cognito -->
+  <g filter="url(#shadow)">
+    <rect x="660" y="270" width="370" height="130" rx="20" fill="#ffffff" stroke="#e2dff0" stroke-width="1.4"/>
+  </g>
+  <rect x="660" y="270" width="370" height="8" rx="4" fill="#d99a2b"/>
+  <text x="690" y="308" fill="#a06d14" font-size="15" letter-spacing="2.6" font-weight="700">AUTH</text>
+  <text x="690" y="346" fill="#171825" font-size="32" font-weight="700">Cognito</text>
+  <text x="690" y="378" fill="#5f6275" font-size="20">Invite-only user pool</text>
+
+  <!-- API Gateway -->
+  <g filter="url(#shadow)">
+    <rect x="420" y="570" width="370" height="130" rx="20" fill="#ffffff" stroke="#e2dff0" stroke-width="1.4"/>
+  </g>
+  <rect x="420" y="570" width="370" height="8" rx="4" fill="#6d5efc"/>
+  <text x="450" y="608" fill="#5546e8" font-size="15" letter-spacing="2.6" font-weight="700">API</text>
+  <text x="450" y="646" fill="#171825" font-size="32" font-weight="700">API Gateway</text>
+  <text x="450" y="678" fill="#5f6275" font-size="20">HTTP API · JWT authorizer</text>
+
+  <!-- Lambda -->
+  <g filter="url(#shadow)">
+    <rect x="420" y="770" width="370" height="160" rx="20" fill="#ffffff" stroke="#e2dff0" stroke-width="1.4"/>
+  </g>
+  <rect x="420" y="770" width="370" height="8" rx="4" fill="#6d5efc"/>
+  <text x="450" y="808" fill="#5546e8" font-size="15" letter-spacing="2.6" font-weight="700">COMPUTE</text>
+  <text x="450" y="846" fill="#171825" font-size="32" font-weight="700">Lambda × 3</text>
+  <text x="450" y="878" fill="#5f6275" font-size="20">files · shares</text>
+  <text x="450" y="906" fill="#5f6275" font-size="20">public-download</text>
+
+  <!-- DynamoDB -->
+  <g filter="url(#shadow)">
+    <rect x="170" y="990" width="370" height="150" rx="20" fill="#ffffff" stroke="#e2dff0" stroke-width="1.4"/>
+  </g>
+  <rect x="170" y="990" width="370" height="8" rx="4" fill="#1d9a7d"/>
+  <text x="200" y="1028" fill="#137a62" font-size="15" letter-spacing="2.6" font-weight="700">DATA</text>
+  <text x="200" y="1066" fill="#171825" font-size="32" font-weight="700">DynamoDB</text>
+  <text x="200" y="1098" fill="#5f6275" font-size="20">single table + 4 GSIs</text>
+  <text x="200" y="1124" fill="#828495" font-size="17">5 RCU / 5 WCU</text>
+
+  <!-- S3 -->
+  <g filter="url(#shadow)">
+    <rect x="660" y="990" width="370" height="150" rx="20" fill="#ffffff" stroke="#e2dff0" stroke-width="1.4"/>
+  </g>
+  <rect x="660" y="990" width="370" height="8" rx="4" fill="#1d9a7d"/>
+  <text x="690" y="1028" fill="#137a62" font-size="15" letter-spacing="2.6" font-weight="700">STORAGE</text>
+  <text x="690" y="1066" fill="#171825" font-size="32" font-weight="700">S3 bucket</text>
+  <text x="690" y="1098" fill="#5f6275" font-size="20">Private · SSE-S3</text>
+  <text x="690" y="1124" fill="#828495" font-size="17">Block Public Access on</text>
+
+  <!-- Arrows -->
+  <!-- owner -> cloudfront -->
+  <line x1="395" y1="160" x2="310" y2="270" stroke="#6d5efc" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="330" y="192" fill="#5546e8" font-size="19" text-anchor="end">loads SPA</text>
+
+  <!-- owner -> cognito -->
+  <line x1="805" y1="160" x2="880" y2="270" stroke="#b98118" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <text x="900" y="238" fill="#a06d14" font-size="19" text-anchor="middle">signs in</text>
+
+  <!-- cognito -> api -->
+  <line x1="800" y1="400" x2="725" y2="570" stroke="#b98118" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  <text x="778" y="472" fill="#a06d14" font-size="19">JWT authorizer</text>
+
+  <!-- cloudfront -> api -->
+  <line x1="370" y1="500" x2="470" y2="570" stroke="#6d5efc" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="365" y="548" fill="#5546e8" font-size="19" text-anchor="end">API calls</text>
+
+  <!-- api -> lambda -->
+  <line x1="605" y1="700" x2="605" y2="770" stroke="#6d5efc" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="618" y="744" fill="#5546e8" font-size="19">invoke</text>
+
+  <!-- lambda -> dynamodb -->
+  <line x1="500" y1="930" x2="360" y2="990" stroke="#1d9a7d" stroke-width="2.2" marker-end="url(#arrowMint)"/>
+  <text x="350" y="955" fill="#137a62" font-size="19" text-anchor="end">metadata</text>
+
+  <!-- lambda -> s3 -->
+  <line x1="710" y1="930" x2="850" y2="990" stroke="#1d9a7d" stroke-width="2.2" marker-end="url(#arrowMint)"/>
+  <text x="862" y="955" fill="#137a62" font-size="19">presign / HeadObject</text>
+
+  <!-- direct upload -->
+  <path d="M 820 80 L 1140 80 L 1140 1040 L 1030 1040" fill="none" stroke="#6d5efc" stroke-width="2.2" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+  <text x="1126" y="62" fill="#5546e8" font-size="19" text-anchor="end">direct upload · pre-signed POST</text>
+
+  <!-- recipient opens link -->
+  <path d="M 380 1360 L 60 1360 L 60 440 L 170 440" fill="none" stroke="#1d9a7d" stroke-width="2.2" marker-end="url(#arrowMint)"/>
+  <text x="368" y="1342" fill="#137a62" font-size="19" text-anchor="end">opens the share link</text>
+
+  <!-- download to recipient -->
+  <path d="M 845 1140 L 845 1240 L 605 1240 L 605 1300" fill="none" stroke="#1d9a7d" stroke-width="2.2" stroke-dasharray="8 8" marker-end="url(#arrowMint)"/>
+  <text x="830" y="1226" fill="#137a62" font-size="19" text-anchor="end">download · fresh 60-second URL</text>
+</svg>
